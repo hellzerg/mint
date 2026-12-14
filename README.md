@@ -7,7 +7,7 @@
 A minimal app launcher residing in your taskbar
 
 <p align="center">
-	<a href="https://github.com/hellzerg/mint/releases/download/2.0/Mint-2.0.exe" target="_blank">
+	<a href="https://github.com/hellzerg/mint/releases/download/2.1/Mint-2.1.exe" target="_blank">
 		<img src="download-button.png">
 	</a>
 </p> 
