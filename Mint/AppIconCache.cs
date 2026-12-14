@@ -8,12 +8,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace Mint
-{
+namespace Mint {
     // Menu access is memory-only. Disk validation, PNG decoding and shell icon extraction
     // are performed by one background worker so a large launcher never blocks the UI.
-    internal static class AppIconCache
-    {
+    internal static class AppIconCache {
         private const int MaximumCachedIconBytes = 512 * 1024;
         private const int MaximumIconDimension = 512;
         private const int MaximumMemoryIcons = 2048;
@@ -573,8 +571,7 @@ namespace Mint
             }
         }
 
-        private sealed class BitmapCacheEntry
-        {
+        private sealed class BitmapCacheEntry {
             internal readonly LinkedListNode<string> Node;
             internal Bitmap Image;
             internal long SourceLength;

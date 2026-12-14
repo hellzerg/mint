@@ -1,21 +1,18 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
-namespace Mint
-{
+namespace Mint {
     // Shared palette, typography and drawing helpers for Mint’s Fluent-inspired UI.
-    internal static partial class Fluent
-    {
+    internal static partial class Fluent {
         // Shared logical layout tokens. WinForms AutoScaleMode.Dpi scales these values;
         // application code deliberately does not apply its own DeviceDpi multiplier.
-        internal static class Metrics
-        {
+        internal static class Metrics {
             internal const int WindowPadding = 22;
             internal const int CardPadding = 18;
             internal const int CardRadius = 12;
@@ -30,8 +27,7 @@ namespace Mint
             internal const int DialogHeaderHeight = 52;
         }
 
-        sealed class Palette
-        {
+        sealed class Palette {
             internal readonly Color Background;
             internal readonly Color Surface;
             internal readonly Color Control;
@@ -257,8 +253,7 @@ namespace Mint
         }
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
-        sealed class LogFont
-        {
+        sealed class LogFont {
             public int lfHeight;
             public int lfWidth;
             public int lfEscapement;
@@ -414,8 +409,7 @@ namespace Mint
 
         #endregion
 
-        internal static class Glyphs
-        {
+        internal static class Glyphs {
             internal const string Add = "\uE710";
             internal const string Edit = "\uE70F";
             internal const string Delete = "\uE74D";

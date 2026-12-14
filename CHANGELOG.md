@@ -1,3 +1,6 @@
+## [2.1] - 2026-12-14
+- Hotfix: Crash on startup because embedded DLLs cannot be properly loaded
+
 ## [2.0] - 2026-12-14
 - New: UI overhaul update
 - New: Multi-selection support with Ctrl/Shift and bulk application management.

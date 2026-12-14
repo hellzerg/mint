@@ -1,15 +1,13 @@
-﻿using System;
+﻿using Mint.Services;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
-using Mint.Services;
 
-namespace Mint
-{
-    public partial class MainForm : Form
-    {
+namespace Mint {
+    public partial class MainForm : Form {
         internal AppsStructure _AppsStructure;
 
         private CancellationTokenSource _updateCancellation;
@@ -35,7 +33,7 @@ namespace Mint
         private readonly System.Windows.Forms.Timer _searchRefreshTimer;
         private Dictionary<App, AppListEntry> _appListEntryCache = new Dictionary<App, AppListEntry>();
         private readonly AppLookupIndex _appLookupIndex = new AppLookupIndex(
-            delegate(App app) { return GetAppTitle(app); }, PathComparisonKey);
+            delegate (App app) { return GetAppTitle(app); }, PathComparisonKey);
         private readonly List<ToolStripMenuItem> _launcherBuildGroupMenus = new List<ToolStripMenuItem>();
         private Dictionary<string, ToolStripMenuItem> _launcherBuildGroupItems;
         private List<App> _launcherBuildApps;
