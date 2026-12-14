@@ -1,189 +1,312 @@
-﻿namespace Mint
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Mint
 {
     partial class GroupsForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
+        private MoonList groupBox;
+        private ModernButton btnSave;
+        private FluentTextBox txtGroup;
+        private ModernButton btnAddItem;
+        private Card panel1;
+        private Card panelCreate;
+        private ModernButton btnSort;
+        private ModernButton btnRemove;
+        private FluentLabel lblGroupDescription;
+        private FluentLabel lblGroupCount;
+        private FluentLabel lblCreateTitle;
+        private FluentLabel lblCreateHint;
+        private DropHintLabel lblNoGroups;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.groupBox = new Mint.MoonList();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.txtGroup = new System.Windows.Forms.TextBox();
-            this.btnAddItem = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnSort = new System.Windows.Forms.Button();
-            this.label5 = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
-            this.SuspendLayout();
-            // 
-            // groupBox
-            // 
-            this.groupBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.groupBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.groupBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.groupBox.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox.ForeColor = System.Drawing.Color.White;
-            this.groupBox.FormattingEnabled = true;
-            this.groupBox.ItemHeight = 17;
-            this.groupBox.Location = new System.Drawing.Point(0, 0);
-            this.groupBox.Margin = new System.Windows.Forms.Padding(2);
-            this.groupBox.Name = "groupBox";
-            this.groupBox.Size = new System.Drawing.Size(306, 338);
-            this.groupBox.TabIndex = 79;
-            // 
-            // btnSave
-            // 
-            this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnSave.FlatAppearance.BorderSize = 0;
-            this.btnSave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(244, 398);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 31);
-            this.btnSave.TabIndex = 97;
-            this.btnSave.Tag = "themeable";
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // txtGroup
-            // 
-            this.txtGroup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtGroup.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtGroup.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGroup.ForeColor = System.Drawing.Color.White;
-            this.txtGroup.Location = new System.Drawing.Point(63, 357);
-            this.txtGroup.Margin = new System.Windows.Forms.Padding(2);
-            this.txtGroup.Name = "txtGroup";
-            this.txtGroup.Size = new System.Drawing.Size(256, 25);
-            this.txtGroup.TabIndex = 99;
-            // 
-            // btnAddItem
-            // 
-            this.btnAddItem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddItem.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnAddItem.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnAddItem.FlatAppearance.BorderSize = 0;
-            this.btnAddItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnAddItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddItem.ForeColor = System.Drawing.Color.White;
-            this.btnAddItem.Location = new System.Drawing.Point(165, 398);
-            this.btnAddItem.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddItem.Name = "btnAddItem";
-            this.btnAddItem.Size = new System.Drawing.Size(75, 31);
-            this.btnAddItem.TabIndex = 100;
-            this.btnAddItem.Tag = "themeable";
-            this.btnAddItem.Text = "Add";
-            this.btnAddItem.UseVisualStyleBackColor = false;
-            this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
-            // 
-            // panel1
-            // 
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.groupBox);
-            this.panel1.Location = new System.Drawing.Point(11, 12);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(308, 340);
-            this.panel1.TabIndex = 101;
-            // 
-            // btnSort
-            // 
-            this.btnSort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSort.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnSort.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnSort.FlatAppearance.BorderSize = 0;
-            this.btnSort.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSort.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSort.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSort.ForeColor = System.Drawing.Color.White;
-            this.btnSort.Location = new System.Drawing.Point(11, 398);
-            this.btnSort.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSort.Name = "btnSort";
-            this.btnSort.Size = new System.Drawing.Size(98, 31);
-            this.btnSort.TabIndex = 102;
-            this.btnSort.Tag = "themeable";
-            this.btnSort.Text = "Sort by A-Z";
-            this.btnSort.UseVisualStyleBackColor = false;
-            this.btnSort.Click += new System.EventHandler(this.btnSort_Click);
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.Silver;
-            this.label5.Location = new System.Drawing.Point(8, 358);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(51, 19);
-            this.label5.TabIndex = 103;
-            this.label5.Tag = "";
-            this.label5.Text = "Group:";
-            // 
-            // GroupsForm
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.ClientSize = new System.Drawing.Size(330, 436);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.btnSort);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.btnAddItem);
-            this.Controls.Add(this.txtGroup);
-            this.Controls.Add(this.btnSave);
-            this.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "GroupsForm";
-            this.ShowIcon = false;
-            this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Groups Editor";
-            this.Load += new System.EventHandler(this.GroupsForm_Load);
-            this.panel1.ResumeLayout(false);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            components = new Container();
+            groupBox = new MoonList();
+            btnSave = new ModernButton();
+            txtGroup = new FluentTextBox();
+            btnAddItem = new ModernButton();
+            panel1 = new Card();
+            panelCreate = new Card();
+            btnSort = new ModernButton();
+            btnRemove = new ModernButton();
+            lblGroupDescription = new FluentLabel();
+            lblGroupCount = new FluentLabel();
+            lblCreateTitle = new FluentLabel();
+            lblCreateHint = new FluentLabel();
+            lblNoGroups = new DropHintLabel();
 
+            SuspendLayout();
+            panel1.SuspendLayout();
+            panelCreate.SuspendLayout();
+
+            panel1.Name = "panel1";
+            panel1.Dock = DockStyle.Fill;
+            panel1.Margin = new Padding(0, 0, 0, Fluent.Metrics.SectionSpacing);
+            panel1.Padding = new Padding(10);
+            panel1.Radius = Fluent.Metrics.CardRadius;
+            // Match the Applications list host: buffer the surface and keep the list's
+            // background/empty state inside the same dedicated paint surface.
+            BufferedPanel listHost = new BufferedPanel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0),
+                Padding = new Padding(0),
+                BackColor = Fluent.Surface
+            };
+            listHost.Controls.Add(groupBox);
+            listHost.Controls.Add(lblNoGroups);
+            panel1.Controls.Add(listHost);
+
+            groupBox.Name = "groupBox";
+            groupBox.Dock = DockStyle.Fill;
+            groupBox.Margin = new Padding(0);
+            groupBox.LogicalItemHeight = Fluent.Metrics.ListItemHeight;
+            groupBox.AccessibleName = "Application groups";
+            // The Applications list disables per-row hover invalidation to avoid
+            // repaint churn while moving the pointer across owner-drawn rows.
+            groupBox.UseHoverHighlight = false;
+            groupBox.SelectedIndexChanged += groupBox_SelectedIndexChanged;
+
+            lblNoGroups.Name = "lblNoGroups";
+            lblNoGroups.Dock = DockStyle.Fill;
+            lblNoGroups.HintText = "No groups yet";
+            lblNoGroups.Text = "No groups yet";
+            lblNoGroups.Subtitle = "Create a group below to organize your applications.";
+            lblNoGroups.Visible = false;
+            lblNoGroups.Enabled = false;
+            lblNoGroups.Tag = "secondary";
+
+            lblGroupDescription.Name = "lblGroupDescription";
+            lblGroupDescription.Text = "Organize applications into groups.";
+            lblGroupDescription.AutoSize = true;
+            lblGroupDescription.Dock = DockStyle.None;
+            lblGroupDescription.Anchor = AnchorStyles.Left;
+            lblGroupDescription.TextAlign = ContentAlignment.MiddleLeft;
+            lblGroupDescription.Tag = "secondary";
+            lblGroupDescription.Font = Fluent.Ui(9F);
+            lblGroupDescription.Margin = Padding.Empty;
+
+            lblGroupCount.Name = "lblGroupCount";
+            lblGroupCount.Text = "0 groups";
+            lblGroupCount.Dock = DockStyle.None;
+            lblGroupCount.AutoSize = true;
+            lblGroupCount.Anchor = AnchorStyles.Right;
+            lblGroupCount.TextAlign = ContentAlignment.MiddleRight;
+            lblGroupCount.Tag = "secondary";
+            lblGroupCount.Font = Fluent.Ui(9F);
+            lblGroupCount.Margin = new Padding(0);
+
+            panelCreate.Name = "panelCreate";
+            panelCreate.Dock = DockStyle.Fill;
+            panelCreate.Margin = new Padding(0, 0, 0, Fluent.Metrics.SectionSpacing);
+            panelCreate.Padding = new Padding(20, 14, 20, 14);
+            panelCreate.Radius = Fluent.Metrics.CardRadius;
+
+            txtGroup.Name = "txtGroup";
+            txtGroup.AccessibleName = "New group name";
+            txtGroup.Font = Fluent.Ui(9.5F);
+            txtGroup.MaxLength = 64;
+            txtGroup.Margin = new Padding(0);
+
+            lblCreateTitle.Name = "lblCreateTitle";
+            lblCreateTitle.Text = "Create a group";
+            lblCreateTitle.AutoSize = true;
+            lblCreateTitle.Font = Fluent.UiSemibold(9.5F);
+            lblCreateTitle.Margin = new Padding(0);
+
+            lblCreateHint.Name = "lblCreateHint";
+            lblCreateHint.Text = "Up to 64 characters";
+            lblCreateHint.AutoSize = true;
+            lblCreateHint.TextAlign = ContentAlignment.MiddleRight;
+            lblCreateHint.Dock = DockStyle.None;
+            lblCreateHint.Anchor = AnchorStyles.Right;
+            lblCreateHint.Tag = "secondary";
+            lblCreateHint.Font = Fluent.Ui(8.5F);
+            lblCreateHint.Margin = new Padding(0);
+
+            btnAddItem.Name = "btnAddItem";
+            btnAddItem.Text = "Create group";
+            btnAddItem.Glyph = Fluent.Glyphs.Add;
+            btnAddItem.Variant = ButtonVariant.Primary;
+            btnAddItem.Radius = 8;
+            btnAddItem.Size = new Size(152, Fluent.Metrics.ButtonHeight);
+            btnAddItem.Anchor = AnchorStyles.None;
+            btnAddItem.Margin = new Padding(0);
+            btnAddItem.Click += btnAddItem_Click;
+
+            InputBox groupInput = new InputBox
+            {
+                Dock = DockStyle.Fill,
+                Height = Fluent.Metrics.FieldHeight,
+                Margin = new Padding(0, 0, 12, 0),
+                AccessibleName = "New group name"
+            };
+            groupInput.SetLeading(new IconLabel
+            {
+                Glyph = Fluent.Glyphs.Tag,
+                Fallback = "#",
+                IconSize = 12F,
+                Size = new Size(24, 24),
+                ForeColor = Fluent.TextSecondary
+            });
+            groupInput.SetEditor(txtGroup);
+
+            TableLayoutPanel createLayout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 3,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            createLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            createLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160F));
+            createLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+            createLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            createLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldHeight));
+            createLayout.Controls.Add(lblCreateTitle, 0, 0);
+            createLayout.Controls.Add(lblCreateHint, 1, 0);
+            createLayout.Controls.Add(groupInput, 0, 2);
+            createLayout.Controls.Add(btnAddItem, 1, 2);
+            panelCreate.Controls.Add(createLayout);
+
+            btnSort.Name = "btnSort";
+            btnSort.Text = "Sort A–Z";
+            btnSort.Glyph = Fluent.Glyphs.Sort;
+            btnSort.Variant = ButtonVariant.Subtle;
+            btnSort.Size = new Size(128, Fluent.Metrics.ButtonHeight);
+            btnSort.Margin = new Padding(0, 0, 8, 0);
+            btnSort.Click += btnSort_Click;
+
+            btnRemove.Name = "btnRemove";
+            btnRemove.Text = "Remove";
+            btnRemove.Glyph = Fluent.Glyphs.Delete;
+            btnRemove.Variant = ButtonVariant.Danger;
+            btnRemove.Size = new Size(120, Fluent.Metrics.ButtonHeight);
+            btnRemove.Margin = new Padding(0);
+            btnRemove.Enabled = false;
+            btnRemove.Click += btnRemove_Click;
+
+            btnSave.Name = "btnSave";
+            btnSave.Text = "Done";
+            btnSave.Variant = ButtonVariant.Secondary;
+            btnSave.Size = new Size(100, Fluent.Metrics.ButtonHeight);
+            btnSave.Anchor = AnchorStyles.None;
+            btnSave.Margin = new Padding(0);
+            btnSave.DialogResult = DialogResult.OK;
+            btnSave.Click += btnSave_Click;
+
+            FlowLayoutPanel listActions = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            listActions.Controls.Add(btnSort);
+            listActions.Controls.Add(btnRemove);
+
+            TableLayoutPanel footer = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            footer.Controls.Add(listActions, 0, 0);
+            footer.Controls.Add(btnSave, 1, 0);
+
+            TableLayoutPanel header = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+            TableLayoutPanel titleBlock = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            titleBlock.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            titleBlock.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            FluentLabel title = new FluentLabel
+            {
+                Text = "Manage groups",
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = Fluent.Display(17F),
+                Margin = Padding.Empty
+            };
+            titleBlock.Controls.Add(title, 0, 0);
+            titleBlock.Controls.Add(lblGroupDescription, 0, 1);
+            header.Controls.Add(titleBlock, 0, 0);
+            header.Controls.Add(lblGroupCount, 1, 0);
+
+            TableLayoutPanel layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(Fluent.Metrics.WindowPadding),
+                ColumnCount = 1,
+                RowCount = 4,
+                Margin = new Padding(0)
+            };
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 124F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            layout.Controls.Add(header, 0, 0);
+            layout.Controls.Add(panel1, 0, 1);
+            layout.Controls.Add(panelCreate, 0, 2);
+            layout.Controls.Add(footer, 0, 3);
+
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Options.BackgroundColor;
+            ClientSize = new Size(680, 700);
+            MinimumSize = new Size(580, 560);
+            Font = Fluent.Ui(9.5F);
+            ForeColor = Fluent.Text;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            SizeGripStyle = SizeGripStyle.Show;
+            Name = "GroupsForm";
+            ShowIcon = false;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Manage groups";
+            Controls.Add(layout);
+            AcceptButton = btnAddItem;
+            CancelButton = btnSave;
+            Shown += GroupsForm_Shown;
+
+            panelCreate.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            ResumeLayout(false);
         }
-
-        #endregion
-
-        private MoonList groupBox;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.TextBox txtGroup;
-        private System.Windows.Forms.Button btnAddItem;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button btnSort;
-        private System.Windows.Forms.Label label5;
     }
 }

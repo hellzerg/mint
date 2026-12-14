@@ -1,17 +1,10 @@
-﻿using IWshRuntimeLibrary;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Net;
-using System.Reflection;
-using System.Text;
+using System.Threading;
 using System.Windows.Forms;
-using File = System.IO.File;
+using Mint.Services;
 
 namespace Mint
 {
@@ -19,658 +12,272 @@ namespace Mint
     {
         internal AppsStructure _AppsStructure;
 
-        readonly string _latestVersionLink = "https://raw.githubusercontent.com/hellzerg/mint/master/version.txt";
+        private CancellationTokenSource _updateCancellation;
+        private bool _allowExit;
+        private bool _restoreWindowMaximized;
+        private bool _updateChecking;
+        private bool _startupAppsLaunched;
+        private bool _launchUpdateCheckStarted;
+        private string _availableUpdateVersion;
+        private Icon _applicationIcon;
+        private readonly bool _startedByWindows;
+        private readonly Dictionary<string, List<ToolStripMenuItem>> _launcherMenuItemsByPath =
+            new Dictionary<string, List<ToolStripMenuItem>>(StringComparer.OrdinalIgnoreCase);
+        private readonly object _pendingIconUpdatesSync = new object();
+        private readonly HashSet<string> _pendingIconUpdates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private bool _iconUpdateDrainPosted;
+        private readonly Dictionary<string, AvailabilityEntry> _availabilityCache =
+            new Dictionary<string, AvailabilityEntry>(StringComparer.OrdinalIgnoreCase);
+        private int _dragSourceIndex = -1;
+        private Point _dragStartPoint;
+        private ToolStripMenuItem _exitItem;
+        private readonly System.Windows.Forms.Timer _launcherBuildTimer;
+        private readonly System.Windows.Forms.Timer _searchRefreshTimer;
+        private Dictionary<App, AppListEntry> _appListEntryCache = new Dictionary<App, AppListEntry>();
+        private readonly AppLookupIndex _appLookupIndex = new AppLookupIndex(
+            delegate(App app) { return GetAppTitle(app); }, PathComparisonKey);
+        private readonly List<ToolStripMenuItem> _launcherBuildGroupMenus = new List<ToolStripMenuItem>();
+        private Dictionary<string, ToolStripMenuItem> _launcherBuildGroupItems;
+        private List<App> _launcherBuildApps;
+        private int _launcherBuildIndex;
+        private bool _launcherMenuBuilding;
+        private bool _bulkImportActive;
+        private bool _updatingAppFilters;
+        private ToolStripMenuItem _recentAppsMenuItem;
+        private ToolStripMenuItem _favoriteAppsMenuItem;
+        private ToolStripSeparator _bulkFavoriteSeparator;
+        private ToolStripMenuItem _addSelectedFavoritesMenuItem;
+        private ToolStripMenuItem _removeSelectedFavoritesMenuItem;
+        private ShortcutResolver _availabilityShortcutResolver;
 
-        readonly string _noNewVersionMessage = "You already have the latest version!";
-        readonly string _betaVersionMessage = "You are using an experimental version!";
-
-        readonly string _deleteAppMessage = "Are you sure you want to delete the following app?\n\n";
-        readonly string _deleteAllAppsMessage = "Are you sure you want to delete all apps?";
-
-        bool _allowExit = false;
-
-        ToolStripMenuItem _ExitItem;
-
-        public MainForm()
+        public MainForm() : this(false)
         {
+        }
+
+        internal MainForm(bool startedByWindows)
+        {
+            _startedByWindows = startedByWindows;
             InitializeComponent();
-            CheckForIllegalCrossThreadCalls = false;
+            InitializeBulkActionsMenu();
+            RestoreWindowPlacement();
+            Resize += MainForm_SizeChanged;
+            ResizeBegin += MainForm_ResizeBegin;
+            ResizeEnd += MainForm_ResizeEnd;
+            _launcherBuildTimer = new System.Windows.Forms.Timer { Interval = 1 };
+            _launcherBuildTimer.Tick += LauncherBuildTimer_Tick;
+            _searchRefreshTimer = new System.Windows.Forms.Timer { Interval = 110 };
+            _searchRefreshTimer.Tick += delegate
+            {
+                _searchRefreshTimer.Stop();
+                RefreshAppList(null);
+            };
+            launcherMenu.Opening += launcherMenu_Opening;
+            launcherIcon.BalloonTipClicked += launcherIcon_BalloonTipClicked;
+            AppIconCache.IconUpdated += AppIconCache_IconUpdated;
+            Disposed += delegate
+            {
+                Fluent.IsInteractiveResize = false;
+                _shortcutAvailabilityScanStopping = true;
+                AppIconCache.IconUpdated -= AppIconCache_IconUpdated;
+                CancelPendingUpdate();
+                _launcherBuildTimer.Stop();
+                _launcherBuildTimer.Dispose();
+                _searchRefreshTimer.Stop();
+                _searchRefreshTimer.Dispose();
+                _launcherMenuBuilding = false;
+                if (_availabilityShortcutResolver != null)
+                {
+                    _availabilityShortcutResolver.Dispose();
+                    _availabilityShortcutResolver = null;
+                }
+                launcherIcon.BalloonTipClicked -= launcherIcon_BalloonTipClicked;
 
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                Image logo = pictureBox1.Image;
+                pictureBox1.Image = null;
+                if (logo != null)
+                    logo.Dispose();
 
+                Icon applicationIcon = _applicationIcon;
+                _applicationIcon = null;
+                if (applicationIcon != null)
+                    applicationIcon.Dispose();
+            };
             Options.ApplyTheme(this);
-            launcherMenu.Renderer = new MoonMenuRenderer();
-            helperMenu.Renderer = new MoonMenuRenderer();
+
+            _applicationIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            if (_applicationIcon == null)
+                _applicationIcon = (Icon)SystemIcons.Application.Clone();
+            Icon = _applicationIcon;
+            launcherIcon.Icon = _applicationIcon;
+            pictureBox1.Image = MintBranding.CreateLogoBitmap();
+            launcherIcon.Visible = true;
+            Fluent.StyleMenu(launcherMenu, true);
+            Fluent.StyleMenu(helperMenu);
+            Fluent.StyleToolTip(toolTip1);
+            toolTip1.SetToolTip(pictureBox1, "About Mint");
+            toolTip1.SetToolTip(btnUpdate, "Check for a newer Mint release");
+            toolTip1.SetToolTip(btnOptions, "Open Mint options");
+            toolTip1.SetToolTip(btnGroups, "Manage application groups");
+            toolTip1.SetToolTip(btnSort, "Sort applications alphabetically");
+            toolTip1.SetToolTip(btnFindDuplicates, "Find duplicate application entries and display names");
+            toolTip1.SetToolTip(groupFilter, "Show applications assigned to a specific group");
+            toolTip1.SetToolTip(listApps, "Use Ctrl or Shift to select multiple applications; right-click for bulk actions.");
+            toolTip1.SetToolTip(availabilityFilter, "Show all applications or only entries with missing files or broken shortcut targets");
+            toolTip1.SetToolTip(favoriteFilter, "Show all applications or only favorites");
+            toolTip1.SetToolTip(btnRemoveOrphans, "Remove applications with missing files or broken shortcut targets");
 
             LoadAppsStructure();
-            LoadAppsList();
-            BuildExitItem();
-            BuildLauncherMenu();
-
-            LoadOptions();
-            lblversion.Text += Program.GetCurrentVersionToString();
-        }
-
-        private void BuildExitItem()
-        {
-            _ExitItem = new ToolStripMenuItem();
-            _ExitItem.ForeColor = Color.GhostWhite;
-            _ExitItem.Font = new Font("Segoe UI Semibold", 10f);
-            _ExitItem.Text = "Exit";
-        }
-
-        private void MainForm_Load(object sender, EventArgs e)
-        {
-
+            PopulateGroupPicker();
+            PopulateAppGroupFilter();
+            App restoredSelectedApp = RestoreAppListState();
+            RefreshAppList(restoredSelectedApp);
+            if (_startedByWindows && Options.CurrentOptions.StartMinimized)
+            {
+                ShowInTaskbar = false;
+                WindowState = FormWindowState.Minimized;
+            }
+            lblversion.Text = "Version " + Program.GetCurrentVersionToString();
+            UpdateActionButtons();
         }
 
         private void LoadAppsStructure()
         {
-            if (System.IO.File.Exists(Options.AppsStructureFile))
-            {
-                _AppsStructure = JsonConvert.DeserializeObject<AppsStructure>(System.IO.File.ReadAllText(Options.AppsStructureFile));
-            }
-            else
-            {
-                _AppsStructure = new AppsStructure();
-                _AppsStructure.Apps = new List<App>();
-                _AppsStructure.Groups = new List<string>();
+            string warning;
+            _AppsStructure = AppDataStore.LoadAppsStructure(out warning);
+            _appLookupIndex.Rebuild(_AppsStructure == null ? null : _AppsStructure.Apps);
 
-                using (FileStream fs = System.IO.File.Open(Options.AppsStructureFile, FileMode.CreateNew))
-                using (StreamWriter sw = new StreamWriter(fs))
-                using (JsonWriter jw = new JsonTextWriter(sw))
-                {
-                    jw.Formatting = Formatting.Indented;
-
-                    JsonSerializer serializer = new JsonSerializer();
-                    serializer.Serialize(jw, _AppsStructure);
-                }
-            }
+            if (!string.IsNullOrEmpty(warning))
+                FluentMessageBox.Show(this, warning, "Mint configuration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        private void SaveAppsStructure()
+        private bool SaveAppsStructure(bool rebuildAppLookupIndex = false)
         {
-            File.WriteAllText(Options.AppsStructureFile, string.Empty);
-
-            using (FileStream fs = System.IO.File.Open(Options.AppsStructureFile, FileMode.OpenOrCreate))
-            using (StreamWriter sw = new StreamWriter(fs))
-            using (JsonWriter jw = new JsonTextWriter(sw))
-            {
-                jw.Formatting = Formatting.Indented;
-
-                JsonSerializer serializer = new JsonSerializer();
-                serializer.Serialize(jw, _AppsStructure);
-            }
-        }
-
-        private void LoadAppsList()
-        {
-            listApps.Items.Clear();
-            groupBox.Items.Clear();
-
-            if (_AppsStructure != null)
-            {
-                if (_AppsStructure.Groups != null) groupBox.Items.AddRange(_AppsStructure.Groups.ToArray());
-
-                if (_AppsStructure.Apps != null)
-                {
-                    foreach (App x in _AppsStructure.Apps)
-                    {
-                        listApps.Items.Add(x.AppTitle);
-                    }
-                }
-            }
-
-            label3.Text = string.Format("Apps ({0})", _AppsStructure.Apps.Count);
-        }
-
-        private void LoadOptions()
-        {
-            switch (Options.CurrentOptions.Theme)
-            {
-                case Theme.Amber:
-                    radioCaramel.Checked = true;
-                    break;
-                case Theme.Jade:
-                    radioLime.Checked = true;
-                    break;
-                case Theme.Ruby:
-                    radioMagma.Checked = true;
-                    break;
-                case Theme.Silver:
-                    radioMinimal.Checked = true;
-                    break;
-                case Theme.Azurite:
-                    radioOcean.Checked = true;
-                    break;
-                case Theme.Amethyst:
-                    radioZerg.Checked = true;
-                    break;
-            }
-
-            checkAutoStart.Checked = Options.CurrentOptions.AutoStart;
-        }
-
-        private void BuildLauncherMenu()
-        {
-            launcherMenu.Items.Clear();
-
-            if (_AppsStructure.Apps != null)
-            {
-                ToolStripMenuItem i;
-                ToolStripMenuItem subItem;
-
-                if (_AppsStructure.Groups != null)
-                {
-                    foreach (string group in _AppsStructure.Groups)
-                    {
-                        if (_AppsStructure.Apps.Find(a => a.AppGroup == group) == null) continue;
-
-                        i = new ToolStripMenuItem(group, null);
-                        i.Name = $"gi_{group}";
-                        i.ForeColor = Color.GhostWhite;
-                        i.Tag = "GroupItem";
-                        launcherMenu.Items.Add(i);
-                    }
-
-                    if (_AppsStructure.Groups.Count > 0) launcherMenu.Items.Add("-");
-                }
-
-                bool isDeadItem = false;
-
-                // .OrderBy(o => o.AppGroup)
-                foreach (App x in _AppsStructure.Apps)
-                {
-                    isDeadItem = !File.Exists(x.AppLink);
-
-                    if (!string.IsNullOrEmpty(x.AppGroup))
-                    {
-                        subItem = new ToolStripMenuItem(x.AppTitle, !isDeadItem ? Icon.ExtractAssociatedIcon(x.AppLink).ToBitmap() : null);
-                        subItem.Click += subItem_Click;
-                        if (!isDeadItem)
-                        {
-                            subItem.ForeColor = Color.GhostWhite;
-                        }
-                        else
-                        {
-                            subItem.ForeColor = Color.DimGray;
-                            subItem.Font = new Font("Segoe UI Semibold", 10f, FontStyle.Strikeout);
-                        }
-
-                        ((ToolStripMenuItem)(launcherMenu.Items[$"gi_{x.AppGroup}"])).DropDownItems.Add(subItem);
-                    }
-                    else
-                    {
-                        i = new ToolStripMenuItem(x.AppTitle, !isDeadItem ? (Icon.ExtractAssociatedIcon(x.AppLink)).ToBitmap() : null);
-                        if (!isDeadItem)
-                        {
-                            i.ForeColor = Color.GhostWhite;
-                        }
-                        else
-                        {
-                            i.ForeColor = Color.DimGray;
-                            i.Font = new Font("Segoe UI Semibold", 10f, FontStyle.Strikeout);
-                        }
-
-                        launcherMenu.Items.Add(i);
-                    }
-                }
-            }
-
-            launcherMenu.Items.Add("-");
-            launcherMenu.Items.Add(_ExitItem);
-        }
-
-        private void subItem_Click(object sender, EventArgs e)
-        {
-            ToolStripMenuItem o = (ToolStripMenuItem)sender;
-            LaunchApp(o.Text);
-        }
-
-        private void AddApp()
-        {
-            if (!string.IsNullOrEmpty(txtAppLink.Text) && !string.IsNullOrEmpty(txtAppTitle.Text))
-            {
-                if (System.IO.File.Exists(txtAppLink.Text))
-                {
-                    if (_AppsStructure.Apps.Find(x => x.AppLink == txtAppLink.Text) != null)
-                    {
-                        MessageBox.Show("This app already exists!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        return;
-                    }
-
-                    if (_AppsStructure.Apps.Find(x => x.AppTitle == txtAppTitle.Text) != null)
-                    {
-                        MessageBox.Show("This app already exists!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        return;
-                    }
-
-                    App app = new App();
-                    app.AppLink = txtAppLink.Text;
-                    app.AppTitle = txtAppTitle.Text;
-                    app.AppParams = txtParams.Text;
-                    app.AppGroup = groupBox.Text;
-
-                    _AppsStructure.Apps.Add(app);
-                    SaveAppsStructure();
-
-                    LoadAppsStructure();
-                    LoadAppsList();
-                    BuildLauncherMenu();
-
-                    txtAppLink.Clear();
-                    txtAppTitle.Clear();
-                    txtParams.Clear();
-                }
-                else
-                {
-                    MessageBox.Show("Specified app does not exist!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Please fill both app title & location!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        private string NewVersionMessage(string latestVersion)
-        {
-            return string.Format("There is a new version available!\n\nLatest version: {0}\nCurrent version: {1}\n\nDo you want to download it now?", latestVersion, Program.GetCurrentVersionToString());
-        }
-
-        private string NewDownloadLink(string latestVersion)
-        {
-            return string.Format("https://github.com/hellzerg/mint/releases/download/{0}/Mint-{0}.exe", latestVersion);
-        }
-
-        private void CheckForUpdate()
-        {
-            WebClient client = new WebClient
-            {
-                Encoding = Encoding.UTF8
-            };
-
-            string latestVersion = string.Empty;
             try
             {
-                latestVersion = client.DownloadString(_latestVersionLink);
+                AppDataStore.SaveAppsStructure(_AppsStructure);
+                if (rebuildAppLookupIndex)
+                    _appLookupIndex.Rebuild(_AppsStructure == null ? null : _AppsStructure.Apps);
+                return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                FluentMessageBox.Show(this, "Mint could not save the application list. No changes were written to disk.\n\n" + ex.Message,
+                    "Unable to save", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
+        }
 
-            if (!string.IsNullOrEmpty(latestVersion))
+
+        private bool IsApplicationAvailable(string path, string identity)
+        {
+            if (string.IsNullOrEmpty(identity))
+                return false;
+
+            DateTime now = DateTime.UtcNow;
+            AvailabilityEntry cached;
+            bool isShortcut = IsShortcutPath(path);
+            if (isShortcut)
             {
-                if (float.Parse(latestVersion) > Program.GetCurrentVersion())
+                if (_availabilityCache.TryGetValue(identity, out cached))
                 {
-                    if (MessageBox.Show(NewVersionMessage(latestVersion), "Update available", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    {
-                        // PATCHING PROCESS
-                        try
-                        {
-                            Assembly currentAssembly = Assembly.GetEntryAssembly();
+                    TimeSpan age = now - cached.CheckedUtc;
+                    if (cached.ShortcutTargetValidated && age < TimeSpan.FromSeconds(5))
+                        return cached.Exists;
 
-                            if (currentAssembly == null)
-                            {
-                                currentAssembly = Assembly.GetCallingAssembly();
-                            }
+                    if (!cached.ShortcutTargetValidated && age < TimeSpan.FromSeconds(30))
+                        return cached.Exists;
 
-                            string appFolder = Path.GetDirectoryName(currentAssembly.Location);
-                            string appName = Path.GetFileNameWithoutExtension(currentAssembly.Location);
-                            string appExtension = Path.GetExtension(currentAssembly.Location);
-
-                            string archiveFile = Path.Combine(appFolder, appName + "_old" + appExtension);
-                            string appFile = Path.Combine(appFolder, appName + appExtension);
-                            string tempFile = Path.Combine(appFolder, appName + "_tmp" + appExtension);
-
-                            // DOWNLOAD NEW VERSION
-                            client.DownloadFile(NewDownloadLink(latestVersion), tempFile);
-
-                            // DELETE PREVIOUS BACK-UP
-                            if (System.IO.File.Exists(archiveFile))
-                            {
-                                System.IO.File.Delete(archiveFile);
-                            }
-
-                            // MAKE BACK-UP
-                            System.IO.File.Move(appFile, archiveFile);
-
-                            // PATCH
-                            System.IO.File.Move(tempFile, appFile);
-
-                            // BYPASS SINGLE-INSTANCE MECHANISM
-                            _allowExit = true;
-                            if (Program.MUTEX != null)
-                            {
-                                Program.MUTEX.ReleaseMutex();
-                                Program.MUTEX.Dispose();
-                                Program.MUTEX = null;
-                            }
-
-                            Application.Restart();
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.Message);
-                        }
-                    }
-                }
-                else if (float.Parse(latestVersion) == Program.GetCurrentVersion())
-                {
-                    MessageBox.Show(_noNewVersionMessage, "No update available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // Keep the last known state while refreshing it off the UI thread.
+                    _availabilityCache[identity] = new AvailabilityEntry(cached.Exists, now, false);
                 }
                 else
                 {
-                    MessageBox.Show(_betaVersionMessage, "No update available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // Shortcut existence and COM target resolution are checked on an
+                    // STA worker so startup never performs shell/shortcut I/O on the UI thread.
+                    _availabilityCache[identity] = new AvailabilityEntry(true, now, false);
                 }
+
+                _shortcutAvailabilityScanRequested = true;
+                return _availabilityCache[identity].Exists;
             }
+
+            if (_availabilityCache.TryGetValue(identity, out cached) &&
+                cached.ShortcutTargetValidated && now - cached.CheckedUtc < TimeSpan.FromSeconds(5))
+                return cached.Exists;
+
+            bool exists = File.Exists(path);
+            _availabilityCache[identity] = new AvailabilityEntry(exists, now, true);
+            if (_availabilityCache.Count > 8192)
+                _availabilityCache.Clear();
+            return exists;
         }
 
-        private void DeleteAppItem(string app, int appIndex)
+        private bool IsApplicationAvailableNow(string path)
         {
-            if (MessageBox.Show(_deleteAppMessage + app, "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                listApps.Items.RemoveAt(appIndex);
-                _AppsStructure.Apps.RemoveAt(appIndex);
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+                return false;
 
-                SaveAppsStructure();
-                LoadAppsStructure();
+            if (!IsShortcutPath(path))
+                return true;
 
-                LoadAppsList();
-                BuildLauncherMenu();
-            }
+            string targetPath;
+            string shortcutError;
+            bool resolved = TryResolveShortcutTarget(path, out targetPath, out shortcutError);
+            return resolved
+                ? File.Exists(targetPath)
+                : shortcutError == null || !shortcutError.StartsWith(
+                    "The shortcut target could not be found.", StringComparison.Ordinal);
         }
 
-        private void DeleteAllAppItems()
-        {
-            if (MessageBox.Show(_deleteAllAppsMessage, "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                listApps.Items.Clear();
-                _AppsStructure.Apps.Clear();
-
-                SaveAppsStructure();
-                LoadAppsStructure();
-
-                LoadAppsList();
-                BuildLauncherMenu();
-            }
-        }
-
-        private void LaunchApp(string app)
+        private static bool IsShortcutPath(string path)
         {
             try
             {
-                App appX = _AppsStructure.Apps.Find(x => x.AppTitle == app);
+                return string.Equals(Path.GetExtension(path), ".lnk", StringComparison.OrdinalIgnoreCase);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+            catch (NotSupportedException)
+            {
+                return false;
+            }
+        }
 
-                if (appX == null) return;
-                if (!File.Exists(appX.AppLink)) return;
+        private bool TryResolveShortcutTarget(string shortcutPath, out string targetPath, out string error)
+        {
+            targetPath = shortcutPath;
+            error = null;
+            if (string.IsNullOrWhiteSpace(shortcutPath) || !File.Exists(shortcutPath))
+            {
+                error = "The shortcut file could not be found.";
+                return false;
+            }
 
-                Process p = new Process();
-                p.StartInfo.WorkingDirectory = Path.GetDirectoryName(appX.AppLink);
-                p.StartInfo.Arguments = appX.AppParams;
-                p.StartInfo.FileName = appX.AppLink;
-                p.Start();
+            if (!string.Equals(Path.GetExtension(shortcutPath), ".lnk", StringComparison.OrdinalIgnoreCase))
+            {
+                targetPath = shortcutPath;
+                return true;
+            }
+
+            try
+            {
+                if (_availabilityShortcutResolver == null)
+                    _availabilityShortcutResolver = new ShortcutResolver();
+                string parameters = string.Empty;
+                return _availabilityShortcutResolver.TryResolve(shortcutPath, ref parameters, out targetPath, out error);
+            }
+            catch (OutOfMemoryException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                error = ex.Message;
+                return false;
             }
         }
 
-        private void checkAutoStart_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.AutoStart = checkAutoStart.Checked;
-            Utilities.RegisterAutoStart(!Options.CurrentOptions.AutoStart);
-        }
-
-        private void radioOcean_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Azurite;
-            Options.ApplyTheme(this);
-        }
-
-        private void radioMagma_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Ruby;
-            Options.ApplyTheme(this);
-        }
-
-        private void radioZerg_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Amethyst;
-            Options.ApplyTheme(this);
-        }
-
-        private void radioCaramel_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Amber;
-            Options.ApplyTheme(this);
-        }
-
-        private void radioLime_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Jade;
-            Options.ApplyTheme(this);
-        }
-
-        private void radioMinimal_CheckedChanged(object sender, EventArgs e)
-        {
-            Options.CurrentOptions.Theme = Theme.Silver;
-            Options.ApplyTheme(this);
-        }
-
-        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            if (!_allowExit)
-            {
-                e.Cancel = true;
-                this.Hide();
-            }
-            else
-            {
-                SaveAppsStructure();
-                Options.SaveSettings();
-            }
-        }
-
-        private void launcherMenu_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-            if (e.ClickedItem.Text == "Exit")
-            {
-                _allowExit = true;
-
-                SaveAppsStructure();
-                Options.SaveSettings();
-
-                Application.Exit();
-            }
-            else
-            {
-                _allowExit = false;
-                LaunchApp(e.ClickedItem.Text);
-            }
-        }
-
-        private void launcherIcon_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            if (this.Visible)
-            {
-                this.Hide();
-            }
-            else
-            {
-                this.Show();
-                this.Activate();
-                this.Focus();
-            }
-        }
-
-        private void LoadFile(string file)
-        {
-            if (file.EndsWith(".lnk"))
-            {
-                WshShell shell = new WshShell();
-                IWshShortcut link = (IWshShortcut)shell.CreateShortcut(file);
-
-                txtAppLink.Text = link.TargetPath;
-                txtAppTitle.Text = Path.GetFileNameWithoutExtension(link.TargetPath);
-                txtParams.Text = link.Arguments;
-            }
-            else if (file.EndsWith(".exe"))
-            {
-                txtAppLink.Text = file;
-                txtAppTitle.Text = Path.GetFileNameWithoutExtension(file);
-            }
-        }
-
-        private void btnLocate_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog dialog = new OpenFileDialog();
-
-            dialog.Title = "Mint | Select an application...";
-            dialog.Filter = "Applications | *.exe; *.lnk";
-
-            if (dialog.ShowDialog() == DialogResult.OK) LoadFile(dialog.FileName);
-        }
-
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            AddApp();
-        }
-
-        private void btnUpdate_Click(object sender, EventArgs e)
-        {
-            CheckForUpdate();
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            if (listApps.Items.Count > 0)
-            {
-                if (listApps.SelectedIndex >= 0)
-                {
-                    DeleteAppItem(listApps.SelectedItem.ToString(), listApps.SelectedIndex);
-                }
-            }
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            AboutForm f = new AboutForm();
-            f.ShowDialog(this);
-        }
-
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-            if (listApps.SelectedIndex > -1)
-            {
-                int i = listApps.SelectedIndex;
-                ModifyForm f = new ModifyForm(listApps.SelectedIndex, this);
-                f.ShowDialog(this);
-
-                SaveAppsStructure();
-                LoadAppsStructure();
-                LoadAppsList();
-                BuildLauncherMenu();
-
-                listApps.SelectedIndex = i;
-            }
-        }
-
-        private void btnSort_Click(object sender, EventArgs e)
-        {
-            SortByAZ();
-        }
-
-        private void SortByAZ()
-        {
-            _AppsStructure.Apps = _AppsStructure.Apps.OrderBy(x => x.AppTitle).ToList();
-            //if (inversed) _AppsStructure.Apps.Reverse();
-
-            SaveAppsStructure();
-            LoadAppsStructure();
-            LoadAppsList();
-            BuildLauncherMenu();
-        }
-
-        private void listApps_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            if (listApps.SelectedIndex > -1)
-            {
-                ModifyForm f = new ModifyForm(listApps.SelectedIndex, this);
-                f.ShowDialog();
-
-                SaveAppsStructure();
-                LoadAppsStructure();
-                LoadAppsList();
-                BuildLauncherMenu();
-            }
-        }
-
-        private void btnGroups_Click(object sender, EventArgs e)
-        {
-            GroupsForm gf = new GroupsForm(_AppsStructure);
-            gf.ShowDialog(this);
-
-            groupBox.Items.Clear();
-            if (_AppsStructure.Groups != null) groupBox.Items.AddRange(_AppsStructure.Groups.ToArray());
-        }
-
-        private void MainForm_DragDrop(object sender, DragEventArgs e)
-        {
-            string[] files = (string[])e.Data.GetData(DataFormats.FileDrop, false);
-            try
-            {
-                LoadFile(files[0]);
-            }
-            catch { }
-        }
-
-        private void listApps_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Right)
-            {
-                if (listApps.IndexFromPoint(e.Location) != ListBox.NoMatches)
-                {
-                    listApps.SelectedIndex = listApps.IndexFromPoint(e.Location);
-                }
-            }
-        }
-
-        private void sortByAZToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            SortByAZ();
-        }
-
-        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            btnDelete.PerformClick();
-        }
-
-        private void editToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            btnEdit.PerformClick();
-        }
-
-        private void deleteAllToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (listApps.Items.Count > 0)
-            {
-                DeleteAllAppItems();
-            }
-        }
-
-        private void locateFileToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (listApps.SelectedIndex > -1)
-            {
-                App file = _AppsStructure.Apps.Find(x => x.AppTitle == listApps.SelectedItem.ToString());
-                if (file != null)
-                {
-                    if (File.Exists(file.AppLink)) Process.Start("explorer.exe", "/select, " + file.AppLink);
-                } 
-            }
-        }
     }
 }

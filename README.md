@@ -14,28 +14,34 @@ A minimal app launcher residing in your taskbar
 
 ## Features: ##
 
-* Start with Windows
-* Tray icon support
-* Parameters support
-* Fully customizable with custom groups & submenus
-* Drap n' Drop support for quickly adding apps
+- Start automatically with Windows.
+- System tray integration with quick-access launcher.
+- Launch applications with custom parameters and working directories.
+- Run applications as administrator.
+- Fully customizable application groups and nested submenus.
+- Drag & Drop support for quickly adding applications.
+- Fast application search, filtering and multi-selection.
+- Favorites and recently launched applications.
+- Bulk application management and group assignment.
+- Automatic installed application discovery.
+- Broken shortcut and duplicate detection.
+- Custom application names, icons and metadata.
+- Import and export complete configurations using JSON.
+- Automatic timestamped backups and configuration restore.
+- Configuration migration with validation and conflict detection.
+- Optimized startup, icon caching and memory management.
+- Modern Fluent-inspired interface with light and dark themes.
+- High-DPI support and persistent user preferences.
 
 ## Downloads: ##
 https://github.com/hellzerg/mint/releases
 
-## Screenshots: ##
-https://github.com/hellzerg/mint/blob/master/IMAGES.md
-
 ## Compatibility: ##
 
-.NET Framework 4.5.2
+.NET Framework 4.8
 
 Compatible with Windows 7, 8.1, 10, 11
 
 ## Details: ##
 
-Latest version: 1.8
-
-Released: January 8, 2023
-
-SHA256: 01A01B18C661955B235E65E56F39BC895721289573FF41431C06BA62E71F99A6
+Latest version: 2.0

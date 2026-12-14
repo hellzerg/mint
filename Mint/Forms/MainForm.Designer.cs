@@ -1,790 +1,928 @@
-﻿namespace Mint
+﻿using System;
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Mint
 {
     partial class MainForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
+        private BufferedPanel topPanel;
+        private PictureBox pictureBox1;
+        private FluentLabel lblversion;
+        private FluentLabel label2;
+        private BufferedPanel botPanel;
+        private Card panelApps;
+        private Card panelAddApp;
+        private MoonList listApps;
+        private FluentLabel label3;
+        private ModernButton btnDelete;
+        private ModernButton btnAdd;
+        private ModernButton btnDiscover;
+        private NotifyIcon launcherIcon;
+        private ContextMenuStrip launcherMenu;
+        private FluentTextBox txtAppTitle;
+        private FluentLabel label5;
+        private FluentLabel label4;
+        private FluentTextBox txtAppLink;
+        private FluentLabel label1;
+        private ModernButton btnLocate;
+        private ModernButton btnOptions;
+        private ModernButton btnUpdate;
+        private ModernButton btnEdit;
+        private FluentTextBox txtParams;
+        private FluentLabel label7;
+        private ModernButton btnSort;
+        private ModernButton btnFindDuplicates;
+        private FluentLabel label8;
+        private MoonSelect groupBox;
+        private ModernButton btnGroups;
+        private ContextMenuStrip helperMenu;
+        private ToolStripMenuItem launchToolStripMenuItem;
+        private ToolStripMenuItem launchAsAdministratorToolStripMenuItem;
+        private ToolStripMenuItem editToolStripMenuItem;
+        private ToolStripMenuItem moveToGroupToolStripMenuItem;
+        private ToolStripMenuItem favoriteAppToolStripMenuItem;
+        private ToolStripMenuItem locateFileToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator1;
+        private ToolStripMenuItem deleteToolStripMenuItem;
+        private FluentTextBox txtSearch;
+        private MoonSelect groupFilter;
+        private MoonSelect availabilityFilter;
+        private MoonSelect favoriteFilter;
+        private ModernButton btnRemoveOrphans;
+        private ModernButton btnLaunch;
+        private FluentLabel lblAddDescription;
+        private DropHintLabel lblNoApps;
+        private ToolTip toolTip1;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.topPanel = new System.Windows.Forms.Panel();
-            this.btnUpdate = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.lblversion = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.botPanel = new System.Windows.Forms.Panel();
-            this.panelOptions = new System.Windows.Forms.Panel();
-            this.radioMinimal = new System.Windows.Forms.RadioButton();
-            this.radioCaramel = new System.Windows.Forms.RadioButton();
-            this.radioLime = new System.Windows.Forms.RadioButton();
-            this.radioMagma = new System.Windows.Forms.RadioButton();
-            this.radioOcean = new System.Windows.Forms.RadioButton();
-            this.radioZerg = new System.Windows.Forms.RadioButton();
-            this.label6 = new System.Windows.Forms.Label();
-            this.panelApps = new System.Windows.Forms.Panel();
-            this.btnSort = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.helperMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.locateFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.sortByAZToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.deleteAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.label3 = new System.Windows.Forms.Label();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.panelAddApp = new System.Windows.Forms.Panel();
-            this.btnGroups = new System.Windows.Forms.Button();
-            this.label8 = new System.Windows.Forms.Label();
-            this.txtParams = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.btnLocate = new System.Windows.Forms.Button();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.txtAppTitle = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.txtAppLink = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.launcherIcon = new System.Windows.Forms.NotifyIcon(this.components);
-            this.launcherMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.checkAutoStart = new Mint.MoonCheck();
-            this.listApps = new Mint.MoonList();
-            this.groupBox = new Mint.MoonBox();
-            this.topPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.botPanel.SuspendLayout();
-            this.panelOptions.SuspendLayout();
-            this.panelApps.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.helperMenu.SuspendLayout();
-            this.panelAddApp.SuspendLayout();
-            this.SuspendLayout();
-            // 
-            // topPanel
-            // 
-            this.topPanel.AllowDrop = true;
-            this.topPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.topPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.topPanel.Controls.Add(this.btnUpdate);
-            this.topPanel.Controls.Add(this.pictureBox1);
-            this.topPanel.Controls.Add(this.lblversion);
-            this.topPanel.Controls.Add(this.label2);
-            this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.topPanel.Location = new System.Drawing.Point(0, 0);
-            this.topPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(618, 62);
-            this.topPanel.TabIndex = 8;
-            // 
-            // btnUpdate
-            // 
-            this.btnUpdate.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnUpdate.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnUpdate.FlatAppearance.BorderSize = 0;
-            this.btnUpdate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnUpdate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUpdate.ForeColor = System.Drawing.Color.White;
-            this.btnUpdate.Location = new System.Drawing.Point(531, 15);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(75, 31);
-            this.btnUpdate.TabIndex = 81;
-            this.btnUpdate.Tag = "themeable";
-            this.btnUpdate.Text = "Update";
-            this.btnUpdate.UseVisualStyleBackColor = false;
-            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(10, 10);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(44, 43);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 2;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
-            // lblversion
-            // 
-            this.lblversion.AutoSize = true;
-            this.lblversion.ForeColor = System.Drawing.Color.Silver;
-            this.lblversion.Location = new System.Drawing.Point(72, 37);
-            this.lblversion.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblversion.Name = "lblversion";
-            this.lblversion.Size = new System.Drawing.Size(52, 15);
-            this.lblversion.TabIndex = 4;
-            this.lblversion.Text = "Version: ";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(70, 7);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(53, 25);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "Mint";
-            // 
-            // botPanel
-            // 
-            this.botPanel.AllowDrop = true;
-            this.botPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.botPanel.Controls.Add(this.panelOptions);
-            this.botPanel.Controls.Add(this.panelApps);
-            this.botPanel.Controls.Add(this.panelAddApp);
-            this.botPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.botPanel.Location = new System.Drawing.Point(0, 62);
-            this.botPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.botPanel.Name = "botPanel";
-            this.botPanel.Size = new System.Drawing.Size(618, 557);
-            this.botPanel.TabIndex = 9;
-            // 
-            // panelOptions
-            // 
-            this.panelOptions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.panelOptions.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelOptions.Controls.Add(this.checkAutoStart);
-            this.panelOptions.Controls.Add(this.radioMinimal);
-            this.panelOptions.Controls.Add(this.radioCaramel);
-            this.panelOptions.Controls.Add(this.radioLime);
-            this.panelOptions.Controls.Add(this.radioMagma);
-            this.panelOptions.Controls.Add(this.radioOcean);
-            this.panelOptions.Controls.Add(this.radioZerg);
-            this.panelOptions.Controls.Add(this.label6);
-            this.panelOptions.Location = new System.Drawing.Point(10, 346);
-            this.panelOptions.Margin = new System.Windows.Forms.Padding(2);
-            this.panelOptions.Name = "panelOptions";
-            this.panelOptions.Size = new System.Drawing.Size(296, 200);
-            this.panelOptions.TabIndex = 91;
-            // 
-            // radioMinimal
-            // 
-            this.radioMinimal.AutoSize = true;
-            this.radioMinimal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioMinimal.ForeColor = System.Drawing.Color.Gray;
-            this.radioMinimal.Location = new System.Drawing.Point(136, 110);
-            this.radioMinimal.Margin = new System.Windows.Forms.Padding(2);
-            this.radioMinimal.Name = "radioMinimal";
-            this.radioMinimal.Size = new System.Drawing.Size(68, 25);
-            this.radioMinimal.TabIndex = 84;
-            this.radioMinimal.Text = "Silver";
-            this.radioMinimal.UseVisualStyleBackColor = true;
-            this.radioMinimal.CheckedChanged += new System.EventHandler(this.radioMinimal_CheckedChanged);
-            // 
-            // radioCaramel
-            // 
-            this.radioCaramel.AutoSize = true;
-            this.radioCaramel.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioCaramel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(146)))), ((int)(((byte)(0)))));
-            this.radioCaramel.Location = new System.Drawing.Point(136, 49);
-            this.radioCaramel.Margin = new System.Windows.Forms.Padding(2);
-            this.radioCaramel.Name = "radioCaramel";
-            this.radioCaramel.Size = new System.Drawing.Size(78, 25);
-            this.radioCaramel.TabIndex = 83;
-            this.radioCaramel.Text = "Amber";
-            this.radioCaramel.UseVisualStyleBackColor = true;
-            this.radioCaramel.CheckedChanged += new System.EventHandler(this.radioCaramel_CheckedChanged);
-            // 
-            // radioLime
-            // 
-            this.radioLime.AutoSize = true;
-            this.radioLime.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioLime.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(175)))), ((int)(((byte)(105)))));
-            this.radioLime.Location = new System.Drawing.Point(136, 79);
-            this.radioLime.Margin = new System.Windows.Forms.Padding(2);
-            this.radioLime.Name = "radioLime";
-            this.radioLime.Size = new System.Drawing.Size(61, 25);
-            this.radioLime.TabIndex = 82;
-            this.radioLime.Text = "Jade";
-            this.radioLime.UseVisualStyleBackColor = true;
-            this.radioLime.CheckedChanged += new System.EventHandler(this.radioLime_CheckedChanged);
-            // 
-            // radioMagma
-            // 
-            this.radioMagma.AutoSize = true;
-            this.radioMagma.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioMagma.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(22)))), ((int)(((byte)(39)))));
-            this.radioMagma.Location = new System.Drawing.Point(14, 79);
-            this.radioMagma.Margin = new System.Windows.Forms.Padding(2);
-            this.radioMagma.Name = "radioMagma";
-            this.radioMagma.Size = new System.Drawing.Size(65, 25);
-            this.radioMagma.TabIndex = 81;
-            this.radioMagma.Text = "Ruby";
-            this.radioMagma.UseVisualStyleBackColor = true;
-            this.radioMagma.CheckedChanged += new System.EventHandler(this.radioMagma_CheckedChanged);
-            // 
-            // radioOcean
-            // 
-            this.radioOcean.AutoSize = true;
-            this.radioOcean.Checked = true;
-            this.radioOcean.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioOcean.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(127)))), ((int)(((byte)(255)))));
-            this.radioOcean.Location = new System.Drawing.Point(14, 108);
-            this.radioOcean.Margin = new System.Windows.Forms.Padding(2);
-            this.radioOcean.Name = "radioOcean";
-            this.radioOcean.Size = new System.Drawing.Size(80, 25);
-            this.radioOcean.TabIndex = 80;
-            this.radioOcean.TabStop = true;
-            this.radioOcean.Text = "Azurite";
-            this.radioOcean.UseVisualStyleBackColor = true;
-            this.radioOcean.CheckedChanged += new System.EventHandler(this.radioOcean_CheckedChanged);
-            // 
-            // radioZerg
-            // 
-            this.radioZerg.AutoSize = true;
-            this.radioZerg.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioZerg.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
-            this.radioZerg.Location = new System.Drawing.Point(14, 49);
-            this.radioZerg.Margin = new System.Windows.Forms.Padding(2);
-            this.radioZerg.Name = "radioZerg";
-            this.radioZerg.Size = new System.Drawing.Size(98, 25);
-            this.radioZerg.TabIndex = 79;
-            this.radioZerg.Text = "Amethyst";
-            this.radioZerg.UseVisualStyleBackColor = true;
-            this.radioZerg.CheckedChanged += new System.EventHandler(this.radioZerg_CheckedChanged);
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label6.Location = new System.Drawing.Point(9, 8);
-            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(72, 21);
-            this.label6.TabIndex = 78;
-            this.label6.Tag = "themeable";
-            this.label6.Text = "Options:";
-            // 
-            // panelApps
-            // 
-            this.panelApps.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.panelApps.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelApps.Controls.Add(this.btnSort);
-            this.panelApps.Controls.Add(this.btnEdit);
-            this.panelApps.Controls.Add(this.panel2);
-            this.panelApps.Controls.Add(this.label3);
-            this.panelApps.Controls.Add(this.btnDelete);
-            this.panelApps.Location = new System.Drawing.Point(310, 14);
-            this.panelApps.Margin = new System.Windows.Forms.Padding(2);
-            this.panelApps.Name = "panelApps";
-            this.panelApps.Size = new System.Drawing.Size(296, 532);
-            this.panelApps.TabIndex = 90;
-            // 
-            // btnSort
-            // 
-            this.btnSort.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnSort.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnSort.FlatAppearance.BorderSize = 0;
-            this.btnSort.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSort.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSort.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSort.ForeColor = System.Drawing.Color.White;
-            this.btnSort.Location = new System.Drawing.Point(176, 8);
-            this.btnSort.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSort.Name = "btnSort";
-            this.btnSort.Size = new System.Drawing.Size(100, 23);
-            this.btnSort.TabIndex = 92;
-            this.btnSort.Tag = "themeable";
-            this.btnSort.Text = "Sort by A-Z";
-            this.btnSort.UseVisualStyleBackColor = false;
-            this.btnSort.Click += new System.EventHandler(this.btnSort_Click);
-            // 
-            // btnEdit
-            // 
-            this.btnEdit.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnEdit.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnEdit.FlatAppearance.BorderSize = 0;
-            this.btnEdit.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnEdit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEdit.ForeColor = System.Drawing.Color.White;
-            this.btnEdit.Location = new System.Drawing.Point(149, 496);
-            this.btnEdit.Margin = new System.Windows.Forms.Padding(2);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(84, 26);
-            this.btnEdit.TabIndex = 84;
-            this.btnEdit.Tag = "themeable";
-            this.btnEdit.Text = "Edit";
-            this.btnEdit.UseVisualStyleBackColor = false;
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.listApps);
-            this.panel2.Location = new System.Drawing.Point(16, 35);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(260, 452);
-            this.panel2.TabIndex = 83;
-            // 
-            // helperMenu
-            // 
-            this.helperMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.helperMenu.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.helperMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.helperMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.editToolStripMenuItem,
-            this.locateFileToolStripMenuItem,
-            this.toolStripSeparator1,
-            this.sortByAZToolStripMenuItem,
-            this.toolStripSeparator2,
-            this.deleteToolStripMenuItem,
-            this.deleteAllToolStripMenuItem});
-            this.helperMenu.Name = "launcherMenu";
-            this.helperMenu.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.helperMenu.Size = new System.Drawing.Size(153, 136);
-            // 
-            // editToolStripMenuItem
-            // 
-            this.editToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.editToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
-            this.editToolStripMenuItem.Text = "Edit";
-            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
-            // 
-            // locateFileToolStripMenuItem
-            // 
-            this.locateFileToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.locateFileToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.locateFileToolStripMenuItem.Name = "locateFileToolStripMenuItem";
-            this.locateFileToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
-            this.locateFileToolStripMenuItem.Text = "Locate file...";
-            this.locateFileToolStripMenuItem.Click += new System.EventHandler(this.locateFileToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(149, 6);
-            // 
-            // sortByAZToolStripMenuItem
-            // 
-            this.sortByAZToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.sortByAZToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.sortByAZToolStripMenuItem.Name = "sortByAZToolStripMenuItem";
-            this.sortByAZToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
-            this.sortByAZToolStripMenuItem.Text = "Sort by A-Z";
-            this.sortByAZToolStripMenuItem.Click += new System.EventHandler(this.sortByAZToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(149, 6);
-            // 
-            // deleteToolStripMenuItem
-            // 
-            this.deleteToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.deleteToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
-            this.deleteToolStripMenuItem.Text = "Delete";
-            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
-            // 
-            // deleteAllToolStripMenuItem
-            // 
-            this.deleteAllToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.deleteAllToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.deleteAllToolStripMenuItem.Name = "deleteAllToolStripMenuItem";
-            this.deleteAllToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
-            this.deleteAllToolStripMenuItem.Text = "Delete all";
-            this.deleteAllToolStripMenuItem.Click += new System.EventHandler(this.deleteAllToolStripMenuItem_Click);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label3.Location = new System.Drawing.Point(11, 7);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(52, 21);
-            this.label3.TabIndex = 77;
-            this.label3.Tag = "themeable";
-            this.label3.Text = "Apps:";
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnDelete.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnDelete.FlatAppearance.BorderSize = 0;
-            this.btnDelete.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnDelete.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.ForeColor = System.Drawing.Color.White;
-            this.btnDelete.Location = new System.Drawing.Point(61, 496);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(84, 26);
-            this.btnDelete.TabIndex = 81;
-            this.btnDelete.Tag = "themeable";
-            this.btnDelete.Text = "Delete";
-            this.btnDelete.UseVisualStyleBackColor = false;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // panelAddApp
-            // 
-            this.panelAddApp.AllowDrop = true;
-            this.panelAddApp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.panelAddApp.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelAddApp.Controls.Add(this.btnGroups);
-            this.panelAddApp.Controls.Add(this.label8);
-            this.panelAddApp.Controls.Add(this.groupBox);
-            this.panelAddApp.Controls.Add(this.txtParams);
-            this.panelAddApp.Controls.Add(this.label7);
-            this.panelAddApp.Controls.Add(this.btnLocate);
-            this.panelAddApp.Controls.Add(this.btnAdd);
-            this.panelAddApp.Controls.Add(this.txtAppTitle);
-            this.panelAddApp.Controls.Add(this.label1);
-            this.panelAddApp.Controls.Add(this.label5);
-            this.panelAddApp.Controls.Add(this.txtAppLink);
-            this.panelAddApp.Controls.Add(this.label4);
-            this.panelAddApp.Location = new System.Drawing.Point(10, 14);
-            this.panelAddApp.Margin = new System.Windows.Forms.Padding(2);
-            this.panelAddApp.Name = "panelAddApp";
-            this.panelAddApp.Size = new System.Drawing.Size(296, 328);
-            this.panelAddApp.TabIndex = 89;
-            // 
-            // btnGroups
-            // 
-            this.btnGroups.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnGroups.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnGroups.FlatAppearance.BorderSize = 0;
-            this.btnGroups.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnGroups.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnGroups.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGroups.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGroups.ForeColor = System.Drawing.Color.White;
-            this.btnGroups.Location = new System.Drawing.Point(225, 165);
-            this.btnGroups.Margin = new System.Windows.Forms.Padding(2);
-            this.btnGroups.Name = "btnGroups";
-            this.btnGroups.Size = new System.Drawing.Size(53, 25);
-            this.btnGroups.TabIndex = 94;
-            this.btnGroups.Tag = "themeable";
-            this.btnGroups.Text = "New";
-            this.btnGroups.UseVisualStyleBackColor = false;
-            this.btnGroups.Click += new System.EventHandler(this.btnGroups_Click);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.Silver;
-            this.label8.Location = new System.Drawing.Point(10, 142);
-            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(115, 19);
-            this.label8.TabIndex = 93;
-            this.label8.Tag = "";
-            this.label8.Text = "Group (optional)";
-            // 
-            // txtParams
-            // 
-            this.txtParams.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtParams.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtParams.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtParams.ForeColor = System.Drawing.Color.White;
-            this.txtParams.Location = new System.Drawing.Point(14, 213);
-            this.txtParams.Margin = new System.Windows.Forms.Padding(2);
-            this.txtParams.Name = "txtParams";
-            this.txtParams.Size = new System.Drawing.Size(264, 25);
-            this.txtParams.TabIndex = 91;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.Silver;
-            this.label7.Location = new System.Drawing.Point(10, 192);
-            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(147, 19);
-            this.label7.TabIndex = 90;
-            this.label7.Tag = "";
-            this.label7.Text = "Parameters (optional)";
-            // 
-            // btnLocate
-            // 
-            this.btnLocate.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnLocate.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnLocate.FlatAppearance.BorderSize = 0;
-            this.btnLocate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnLocate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnLocate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLocate.ForeColor = System.Drawing.Color.White;
-            this.btnLocate.Location = new System.Drawing.Point(247, 67);
-            this.btnLocate.Margin = new System.Windows.Forms.Padding(2);
-            this.btnLocate.Name = "btnLocate";
-            this.btnLocate.Size = new System.Drawing.Size(31, 25);
-            this.btnLocate.TabIndex = 89;
-            this.btnLocate.Tag = "themeable";
-            this.btnLocate.Text = "...";
-            this.btnLocate.UseVisualStyleBackColor = false;
-            this.btnLocate.Click += new System.EventHandler(this.btnLocate_Click);
-            // 
-            // btnAdd
-            // 
-            this.btnAdd.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnAdd.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnAdd.FlatAppearance.BorderSize = 0;
-            this.btnAdd.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnAdd.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAdd.ForeColor = System.Drawing.Color.White;
-            this.btnAdd.Location = new System.Drawing.Point(95, 264);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(104, 31);
-            this.btnAdd.TabIndex = 80;
-            this.btnAdd.Tag = "themeable";
-            this.btnAdd.Text = "Add";
-            this.btnAdd.UseVisualStyleBackColor = false;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // 
-            // txtAppTitle
-            // 
-            this.txtAppTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtAppTitle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAppTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAppTitle.ForeColor = System.Drawing.Color.White;
-            this.txtAppTitle.Location = new System.Drawing.Point(14, 115);
-            this.txtAppTitle.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAppTitle.Name = "txtAppTitle";
-            this.txtAppTitle.Size = new System.Drawing.Size(264, 25);
-            this.txtAppTitle.TabIndex = 88;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label1.Location = new System.Drawing.Point(9, 7);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(123, 21);
-            this.label1.TabIndex = 84;
-            this.label1.Tag = "themeable";
-            this.label1.Text = "Add a new app:";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.Silver;
-            this.label5.Location = new System.Drawing.Point(10, 46);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(80, 19);
-            this.label5.TabIndex = 87;
-            this.label5.Tag = "";
-            this.label5.Text = "Locate app:";
-            // 
-            // txtAppLink
-            // 
-            this.txtAppLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtAppLink.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAppLink.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAppLink.ForeColor = System.Drawing.Color.White;
-            this.txtAppLink.Location = new System.Drawing.Point(14, 67);
-            this.txtAppLink.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAppLink.Name = "txtAppLink";
-            this.txtAppLink.Size = new System.Drawing.Size(230, 25);
-            this.txtAppLink.TabIndex = 85;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.Silver;
-            this.label4.Location = new System.Drawing.Point(10, 94);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(66, 19);
-            this.label4.TabIndex = 86;
-            this.label4.Tag = "";
-            this.label4.Text = "App title:";
-            // 
-            // launcherIcon
-            // 
-            this.launcherIcon.ContextMenuStrip = this.launcherMenu;
-            this.launcherIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("launcherIcon.Icon")));
-            this.launcherIcon.Text = "Mint";
-            this.launcherIcon.Visible = true;
-            this.launcherIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.launcherIcon_MouseDoubleClick);
-            // 
-            // launcherMenu
-            // 
-            this.launcherMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.launcherMenu.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.launcherMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.launcherMenu.Name = "launcherMenu";
-            this.launcherMenu.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.launcherMenu.Size = new System.Drawing.Size(61, 4);
-            this.launcherMenu.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.launcherMenu_ItemClicked);
-            // 
-            // checkAutoStart
-            // 
-            this.checkAutoStart.AutoSize = true;
-            this.checkAutoStart.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkAutoStart.ForeColor = System.Drawing.Color.Silver;
-            this.checkAutoStart.Location = new System.Drawing.Point(14, 147);
-            this.checkAutoStart.Margin = new System.Windows.Forms.Padding(2);
-            this.checkAutoStart.Name = "checkAutoStart";
-            this.checkAutoStart.Size = new System.Drawing.Size(170, 25);
-            this.checkAutoStart.TabIndex = 85;
-            this.checkAutoStart.Text = "Start with Windows";
-            this.checkAutoStart.UseVisualStyleBackColor = true;
-            this.checkAutoStart.CheckedChanged += new System.EventHandler(this.checkAutoStart_CheckedChanged);
-            // 
-            // listApps
-            // 
-            this.listApps.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.listApps.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.listApps.ContextMenuStrip = this.helperMenu;
-            this.listApps.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.listApps.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.listApps.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.listApps.ForeColor = System.Drawing.Color.White;
-            this.listApps.FormattingEnabled = true;
-            this.listApps.ItemHeight = 21;
-            this.listApps.Location = new System.Drawing.Point(0, 0);
-            this.listApps.Margin = new System.Windows.Forms.Padding(2);
-            this.listApps.Name = "listApps";
-            this.listApps.Size = new System.Drawing.Size(260, 452);
-            this.listApps.TabIndex = 78;
-            this.listApps.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listApps_MouseDoubleClick);
-            this.listApps.MouseDown += new System.Windows.Forms.MouseEventHandler(this.listApps_MouseDown);
-            // 
-            // groupBox
-            // 
-            this.groupBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.groupBox.BorderColor = System.Drawing.Color.Gray;
-            this.groupBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.groupBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.groupBox.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox.ForeColor = System.Drawing.Color.White;
-            this.groupBox.FormattingEnabled = true;
-            this.groupBox.Location = new System.Drawing.Point(14, 165);
-            this.groupBox.Name = "groupBox";
-            this.groupBox.Size = new System.Drawing.Size(206, 25);
-            this.groupBox.TabIndex = 92;
-            // 
-            // MainForm
-            // 
-            this.AllowDrop = true;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.ClientSize = new System.Drawing.Size(618, 619);
-            this.Controls.Add(this.botPanel);
-            this.Controls.Add(this.topPanel);
-            this.DoubleBuffered = true;
-            this.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ForeColor = System.Drawing.Color.White;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2);
-            this.MaximizeBox = false;
-            this.Name = "MainForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Mint";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
-            this.Load += new System.EventHandler(this.MainForm_Load);
-            this.DragDrop += new System.Windows.Forms.DragEventHandler(this.MainForm_DragDrop);
-            this.topPanel.ResumeLayout(false);
-            this.topPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.botPanel.ResumeLayout(false);
-            this.panelOptions.ResumeLayout(false);
-            this.panelOptions.PerformLayout();
-            this.panelApps.ResumeLayout(false);
-            this.panelApps.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.helperMenu.ResumeLayout(false);
-            this.panelAddApp.ResumeLayout(false);
-            this.panelAddApp.PerformLayout();
-            this.ResumeLayout(false);
+            components = new Container();
+            topPanel = new BufferedPanel();
+            pictureBox1 = new PictureBox();
+            lblversion = new FluentLabel();
+            label2 = new FluentLabel();
+            btnOptions = new ModernButton();
+            btnUpdate = new ModernButton();
+            botPanel = new BufferedPanel();
+            panelAddApp = new Card();
+            panelApps = new Card();
+            label1 = new FluentLabel();
+            lblAddDescription = new FluentLabel();
+            label5 = new FluentLabel();
+            txtAppLink = new FluentTextBox();
+            btnLocate = new ModernButton();
+            label4 = new FluentLabel();
+            txtAppTitle = new FluentTextBox();
+            label7 = new FluentLabel();
+            txtParams = new FluentTextBox();
+            label8 = new FluentLabel();
+            groupBox = new MoonSelect();
+            btnGroups = new ModernButton();
+            btnAdd = new ModernButton();
+            btnDiscover = new ModernButton();
+            label3 = new FluentLabel();
+            btnSort = new ModernButton();
+            btnFindDuplicates = new ModernButton();
+            txtSearch = new FluentTextBox();
+            groupFilter = new MoonSelect();
+            availabilityFilter = new MoonSelect();
+            favoriteFilter = new MoonSelect();
+            btnRemoveOrphans = new ModernButton();
+            listApps = new MoonList();
+            lblNoApps = new DropHintLabel();
+            btnLaunch = new ModernButton();
+            btnEdit = new ModernButton();
+            btnDelete = new ModernButton();
+            launcherIcon = new NotifyIcon(components);
+            launcherMenu = new ContextMenuStrip(components);
+            helperMenu = new ContextMenuStrip(components);
+            launchToolStripMenuItem = new ToolStripMenuItem();
+            launchAsAdministratorToolStripMenuItem = new ToolStripMenuItem();
+            editToolStripMenuItem = new ToolStripMenuItem();
+            moveToGroupToolStripMenuItem = new ToolStripMenuItem();
+            favoriteAppToolStripMenuItem = new ToolStripMenuItem();
+            locateFileToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator1 = new ToolStripSeparator();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
+            toolTip1 = new ToolTip(components);
 
+            SuspendLayout();
+            topPanel.SuspendLayout();
+            botPanel.SuspendLayout();
+            panelAddApp.SuspendLayout();
+            panelApps.SuspendLayout();
+            ((ISupportInitialize)pictureBox1).BeginInit();
+
+            // Header
+            topPanel.Dock = DockStyle.Fill;
+            topPanel.Padding = new Padding(Fluent.Metrics.WindowPadding, 4, Fluent.Metrics.WindowPadding, 4);
+            topPanel.BackColor = Options.SurfaceColor;
+
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(42, 42);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.Anchor = AnchorStyles.None;
+            pictureBox1.Cursor = Cursors.Hand;
+            pictureBox1.TabStop = false;
+            pictureBox1.AccessibleName = "About Mint";
+            pictureBox1.Click += pictureBox1_Click;
+
+            label2.Name = "label2";
+            label2.Text = "Mint";
+            label2.AutoSize = true;
+            label2.Font = Fluent.Display(20F);
+            label2.Tag = Options.ThemeFlag;
+            label2.Margin = new Padding(0);
+
+            lblversion.Name = "lblversion";
+            lblversion.Text = "Version 1.8";
+            lblversion.AutoSize = true;
+            lblversion.Tag = "secondary";
+            lblversion.Font = Fluent.Ui(8.5F);
+            lblversion.Margin = new Padding(0);
+
+            btnOptions.Name = "btnOptions";
+            btnOptions.Text = "Options";
+            btnOptions.Glyph = Fluent.Glyphs.Settings;
+            btnOptions.Variant = ButtonVariant.Subtle;
+            btnOptions.Size = new Size(100, 34);
+            btnOptions.AccessibleName = "Options";
+            btnOptions.Anchor = AnchorStyles.None;
+            btnOptions.Margin = new Padding(0);
+            btnOptions.Click += btnOptions_Click;
+
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Text = "Check for updates";
+            btnUpdate.Glyph = Fluent.Glyphs.Refresh;
+            btnUpdate.Variant = ButtonVariant.Secondary;
+            btnUpdate.Size = new Size(166, 34);
+            btnUpdate.Anchor = AnchorStyles.None;
+            btnUpdate.Margin = new Padding(0);
+            btnUpdate.Click += btnUpdate_Click;
+            topPanel.Controls.Add(CreateHeaderLayout());
+
+            // Main content surface
+            botPanel.Dock = DockStyle.Fill;
+            botPanel.Padding = new Padding(Fluent.Metrics.CardPadding);
+            botPanel.BackColor = Options.BackgroundColor;
+            botPanel.Controls.Add(CreateContentLayout());
+
+            // Add application card
+            panelAddApp.Name = "panelAddApp";
+            panelAddApp.Dock = DockStyle.Fill;
+            panelAddApp.Padding = new Padding(Fluent.Metrics.CardPadding);
+            // Both cards share the same full-height table row. Never apply an external
+            // margin here: it shortens the left card and misaligns its outline.
+            panelAddApp.Margin = Padding.Empty;
+            panelAddApp.Radius = Fluent.Metrics.CardRadius;
+            panelAddApp.AllowDrop = true;
+            panelAddApp.DragEnter += MainForm_DragEnter;
+            panelAddApp.DragDrop += MainForm_DragDrop;
+
+            label1.Name = "label1";
+            label1.Text = "Add application";
+            label1.AutoSize = true;
+            label1.Font = Fluent.Display(14F);
+            label1.Tag = Options.ThemeFlag;
+            label1.Margin = new Padding(0);
+
+            lblAddDescription.Name = "lblAddDescription";
+            lblAddDescription.Text = "Browse or discover installed applications.";
+            lblAddDescription.AutoSize = true;
+            lblAddDescription.Tag = "secondary";
+            lblAddDescription.Font = Fluent.Ui(9F);
+            lblAddDescription.Margin = new Padding(0);
+
+            btnDiscover.Name = "btnDiscover";
+            btnDiscover.Text = "Discover";
+            btnDiscover.Glyph = Fluent.Glyphs.Search;
+            btnDiscover.Variant = ButtonVariant.Secondary;
+            btnDiscover.Size = new Size(116, Fluent.Metrics.ButtonHeight);
+            btnDiscover.Margin = new Padding(0);
+            btnDiscover.AccessibleName = "Discover installed applications";
+            btnDiscover.Click += btnDiscover_Click;
+
+            label5.Name = "label5";
+            label5.Text = "Application file";
+            label5.AutoSize = false;
+            label5.Dock = DockStyle.Fill;
+            label5.TextAlign = ContentAlignment.MiddleLeft;
+            label5.Tag = "secondary";
+            label5.Font = Fluent.Ui(9F);
+            label5.Margin = new Padding(0);
+
+            txtAppLink.Name = "txtAppLink";
+            txtAppLink.AccessibleName = "Application file path";
+            txtAppLink.Font = Fluent.Ui(9.5F);
+            txtAppLink.Margin = new Padding(0);
+
+            btnLocate.Name = "btnLocate";
+            btnLocate.Text = "Browse";
+            btnLocate.Variant = ButtonVariant.Subtle;
+            btnLocate.Width = 76;
+            btnLocate.Height = 32;
+            btnLocate.Margin = new Padding(0);
+            btnLocate.Click += btnLocate_Click;
+
+            label4.Name = "label4";
+            label4.Text = "Display name";
+            label4.AutoSize = false;
+            label4.Dock = DockStyle.Fill;
+            label4.TextAlign = ContentAlignment.MiddleLeft;
+            label4.Tag = "secondary";
+            label4.Font = Fluent.Ui(9F);
+            label4.Margin = new Padding(0);
+
+            txtAppTitle.Name = "txtAppTitle";
+            txtAppTitle.AccessibleName = "Application display name";
+            txtAppTitle.Font = Fluent.Ui(9.5F);
+            txtAppTitle.Margin = new Padding(0);
+
+            label7.Name = "label7";
+            label7.Text = "Parameters (optional)";
+            label7.AutoSize = false;
+            label7.Dock = DockStyle.Fill;
+            label7.TextAlign = ContentAlignment.MiddleLeft;
+            label7.Tag = "secondary";
+            label7.Font = Fluent.Ui(9F);
+            label7.Margin = new Padding(0);
+
+            txtParams.Name = "txtParams";
+            txtParams.AccessibleName = "Application command-line parameters";
+            txtParams.Font = Fluent.Ui(9.5F);
+            txtParams.Margin = new Padding(0);
+
+            label8.Name = "label8";
+            label8.Text = "Group (optional)";
+            label8.AutoSize = false;
+            label8.Dock = DockStyle.Fill;
+            label8.TextAlign = ContentAlignment.MiddleLeft;
+            label8.Tag = "secondary";
+            label8.Font = Fluent.Ui(9F);
+            label8.Margin = new Padding(0);
+
+            groupBox.Name = "groupBox";
+            // The parent table provides a fixed-height input cell. Fill that cell so
+            // the selector cannot inherit the height of the surrounding card.
+            groupBox.Dock = DockStyle.Fill;
+            groupBox.AccessibleName = "Application group";
+            groupBox.PlaceholderText = "No group";
+            groupBox.Glyph = Fluent.Glyphs.Tag;
+            groupBox.Margin = new Padding(0);
+
+            btnGroups.Name = "btnGroups";
+            btnGroups.Text = "Manage";
+            btnGroups.Variant = ButtonVariant.Subtle;
+            btnGroups.Glyph = Fluent.Glyphs.Settings;
+            btnGroups.Size = new Size(100, Fluent.Metrics.ButtonHeight);
+            btnGroups.Margin = new Padding(0);
+            btnGroups.Click += btnGroups_Click;
+
+            btnAdd.Name = "btnAdd";
+            btnAdd.Text = "Add application";
+            btnAdd.Glyph = Fluent.Glyphs.Add;
+            btnAdd.Variant = ButtonVariant.Primary;
+            btnAdd.Size = new Size(146, Fluent.Metrics.ButtonHeight);
+            btnAdd.Radius = 8;
+            btnAdd.Margin = new Padding(0);
+            btnAdd.Click += btnAdd_Click;
+
+            panelAddApp.Controls.Add(CreateAddAppLayout());
+
+            // Application list card
+            panelApps.Name = "panelApps";
+            panelApps.Dock = DockStyle.Fill;
+            panelApps.Padding = new Padding(Fluent.Metrics.CardPadding);
+            panelApps.Margin = new Padding(0);
+            panelApps.Radius = Fluent.Metrics.CardRadius;
+
+            label3.Name = "label3";
+            label3.Text = "Apps (0)";
+            label3.AutoSize = true;
+            label3.Font = Fluent.Display(14F);
+            label3.Tag = Options.ThemeFlag;
+            label3.Margin = new Padding(0);
+
+            btnFindDuplicates.Name = "btnFindDuplicates";
+            btnFindDuplicates.Text = "Duplicates";
+            btnFindDuplicates.Glyph = Fluent.Glyphs.Copy;
+            btnFindDuplicates.Variant = ButtonVariant.Subtle;
+            btnFindDuplicates.Size = new Size(104, Fluent.Metrics.ButtonHeight);
+            btnFindDuplicates.Margin = new Padding(0);
+            btnFindDuplicates.Click += btnFindDuplicates_Click;
+
+            btnSort.Name = "btnSort";
+            btnSort.Text = "Sort A–Z";
+            btnSort.Glyph = Fluent.Glyphs.Sort;
+            btnSort.Variant = ButtonVariant.Subtle;
+            btnSort.Size = new Size(104, Fluent.Metrics.ButtonHeight);
+            btnSort.Margin = new Padding(0);
+            btnSort.Click += btnSort_Click;
+
+            txtSearch.Name = "txtSearch";
+            txtSearch.AccessibleName = "Search applications";
+            txtSearch.Font = Fluent.Ui(9.5F);
+            txtSearch.Margin = new Padding(0);
+            txtSearch.TextChanged += txtSearch_TextChanged;
+
+            groupFilter.Name = "groupFilter";
+            groupFilter.AccessibleName = "Filter applications by group";
+            groupFilter.PlaceholderText = "All groups";
+            groupFilter.Glyph = Fluent.Glyphs.Tag;
+            groupFilter.SelectedIndexChanged += appFilters_SelectedIndexChanged;
+            groupFilter.Margin = new Padding(0, 0, 8, 0);
+
+            availabilityFilter.Name = "availabilityFilter";
+            availabilityFilter.AccessibleName = "Filter applications with missing files or broken shortcuts";
+            availabilityFilter.PlaceholderText = "All applications";
+            availabilityFilter.Glyph = Fluent.Glyphs.Warning;
+            availabilityFilter.Items.Add("All applications");
+            availabilityFilter.Items.Add("Broken items");
+            availabilityFilter.SelectedIndex = 0;
+            availabilityFilter.SelectedIndexChanged += appFilters_SelectedIndexChanged;
+            availabilityFilter.Margin = new Padding(0, 0, 8, 0);
+
+            favoriteFilter.Name = "favoriteFilter";
+            favoriteFilter.AccessibleName = "Filter applications by favorites";
+            favoriteFilter.PlaceholderText = "All apps";
+            favoriteFilter.Glyph = Fluent.Glyphs.StarFill;
+            favoriteFilter.Items.Add("All apps");
+            favoriteFilter.Items.Add("Favorites only");
+            favoriteFilter.SelectedIndex = 0;
+            favoriteFilter.SelectedIndexChanged += appFilters_SelectedIndexChanged;
+            favoriteFilter.Margin = new Padding(0, 0, 8, 0);
+
+            btnRemoveOrphans.Name = "btnRemoveOrphans";
+            btnRemoveOrphans.Text = "Remove broken items";
+            btnRemoveOrphans.Glyph = Fluent.Glyphs.Delete;
+            btnRemoveOrphans.Variant = ButtonVariant.Subtle;
+            btnRemoveOrphans.Enabled = false;
+            btnRemoveOrphans.AutoSize = true;
+            btnRemoveOrphans.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnRemoveOrphans.Height = Fluent.Metrics.ButtonHeight;
+            btnRemoveOrphans.MinimumSize = new Size(0, Fluent.Metrics.ButtonHeight);
+            btnRemoveOrphans.Margin = new Padding(0);
+            btnRemoveOrphans.Click += btnRemoveOrphans_Click;
+
+            listApps.Name = "listApps";
+            listApps.Dock = DockStyle.None;
+            listApps.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            listApps.Location = Point.Empty;
+            listApps.LogicalItemHeight = Fluent.Metrics.AppListItemHeight;
+            listApps.ShowRowBorders = true;
+            listApps.Margin = new Padding(0);
+            listApps.AccessibleName = "Applications";
+            listApps.SelectionMode = SelectionMode.MultiExtended;
+            listApps.AllowDrop = true;
+            listApps.UseHoverHighlight = false;
+            listApps.MouseDoubleClick += listApps_MouseDoubleClick;
+            listApps.MouseDown += listApps_MouseDown;
+            listApps.MouseMove += listApps_MouseMove;
+            listApps.DragEnter += listApps_DragEnter;
+            listApps.DragOver += listApps_DragOver;
+            listApps.DragDrop += listApps_DragDrop;
+            listApps.SelectedIndexChanged += listApps_SelectedIndexChanged;
+            listApps.KeyDown += listApps_KeyDown;
+
+            lblNoApps.Name = "lblNoApps";
+            lblNoApps.Dock = DockStyle.Fill;
+            lblNoApps.HintText = "No applications yet";
+            lblNoApps.Text = "No applications yet";
+            lblNoApps.Subtitle = "Add an application or drop an executable or shortcut here.";
+            lblNoApps.Visible = false;
+            lblNoApps.Enabled = false;
+            lblNoApps.Tag = "secondary";
+
+            btnLaunch.Name = "btnLaunch";
+            btnLaunch.Text = "Run";
+            btnLaunch.Glyph = Fluent.Glyphs.Play;
+            btnLaunch.Variant = ButtonVariant.Primary;
+            btnLaunch.Size = new Size(110, Fluent.Metrics.ButtonHeight);
+            btnLaunch.Margin = new Padding(0, 0, 8, 0);
+            btnLaunch.Click += btnLaunch_Click;
+
+            btnEdit.Name = "btnEdit";
+            btnEdit.Text = "Edit";
+            btnEdit.Glyph = Fluent.Glyphs.Edit;
+            btnEdit.Variant = ButtonVariant.Secondary;
+            btnEdit.Size = new Size(96, Fluent.Metrics.ButtonHeight);
+            btnEdit.Margin = new Padding(0, 0, 8, 0);
+            btnEdit.Click += btnEdit_Click;
+
+            btnDelete.Name = "btnDelete";
+            btnDelete.Text = "Remove";
+            btnDelete.Glyph = Fluent.Glyphs.Delete;
+            btnDelete.Variant = ButtonVariant.Danger;
+            btnDelete.Size = new Size(104, Fluent.Metrics.ButtonHeight);
+            btnDelete.Margin = new Padding(0);
+            btnDelete.Click += btnDelete_Click;
+            panelApps.Controls.Add(CreateAppsLayout());
+
+            // Tray menus
+            launcherMenu.Name = "launcherMenu";
+            launcherMenu.ShowImageMargin = true;
+            launcherIcon.Text = "Mint";
+            launcherIcon.ContextMenuStrip = launcherMenu;
+            launcherIcon.MouseDoubleClick += launcherIcon_MouseDoubleClick;
+            launcherIcon.MouseClick += launcherIcon_MouseClick;
+
+            helperMenu.Name = "helperMenu";
+            helperMenu.ShowImageMargin = true;
+            helperMenu.Items.AddRange(new ToolStripItem[] {
+                launchToolStripMenuItem,
+                launchAsAdministratorToolStripMenuItem,
+                editToolStripMenuItem,
+                moveToGroupToolStripMenuItem,
+                favoriteAppToolStripMenuItem,
+                locateFileToolStripMenuItem,
+                toolStripSeparator1,
+                deleteToolStripMenuItem
+            });
+            listApps.ContextMenuStrip = helperMenu;
+            helperMenu.Opening += helperMenu_Opening;
+
+            launchToolStripMenuItem.Text = "Run";
+            launchToolStripMenuItem.Click += btnLaunch_Click;
+            launchAsAdministratorToolStripMenuItem.Text = "Run as admin";
+            launchAsAdministratorToolStripMenuItem.Click += launchAsAdministratorToolStripMenuItem_Click;
+            editToolStripMenuItem.Text = "Edit";
+            editToolStripMenuItem.Click += editToolStripMenuItem_Click;
+            moveToGroupToolStripMenuItem.Text = "Group";
+            favoriteAppToolStripMenuItem.Text = "Star";
+            favoriteAppToolStripMenuItem.Click += favoriteAppToolStripMenuItem_Click;
+            locateFileToolStripMenuItem.Text = "Locate file";
+            locateFileToolStripMenuItem.Click += locateFileToolStripMenuItem_Click;
+            deleteToolStripMenuItem.Text = "Remove";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            Fluent.SetMenuGlyph(launchToolStripMenuItem, Fluent.Glyphs.Play);
+            Fluent.SetMenuGlyph(launchAsAdministratorToolStripMenuItem, Fluent.Glyphs.Shield);
+            Fluent.SetMenuGlyph(editToolStripMenuItem, Fluent.Glyphs.Edit);
+            Fluent.SetMenuGlyph(moveToGroupToolStripMenuItem, Fluent.Glyphs.Tag);
+            Fluent.SetMenuGlyph(favoriteAppToolStripMenuItem, Fluent.Glyphs.Star);
+            Fluent.SetMenuGlyph(locateFileToolStripMenuItem, Fluent.Glyphs.Folder);
+            Fluent.SetMenuGlyph(deleteToolStripMenuItem, Fluent.Glyphs.Delete);
+
+            // Main form
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Options.BackgroundColor;
+            ClientSize = new Size(1280, 820);
+            MinimumSize = new Size(1080, 700);
+            Font = Fluent.Ui(9.5F);
+            ForeColor = Options.TextColor;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+            MinimizeBox = true;
+            Name = "MainForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Mint";
+            AcceptButton = btnAdd;
+            ShowInTaskbar = true;
+            AllowDrop = true;
+            DragEnter += MainForm_DragEnter;
+            DragDrop += MainForm_DragDrop;
+            FormClosing += MainForm_FormClosing;
+            Shown += MainForm_Shown;
+
+            BufferedTableLayoutPanel root = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = new Padding(0),
+                Padding = new Padding(0),
+                BackColor = Options.BackgroundColor
+            };
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 66F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            root.Controls.Add(topPanel, 0, 0);
+            root.Controls.Add(botPanel, 0, 1);
+            Controls.Add(root);
+
+            topPanel.ResumeLayout(false);
+            botPanel.ResumeLayout(false);
+            panelAddApp.ResumeLayout(false);
+            panelApps.ResumeLayout(false);
+            ((ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
-        #endregion
+        private Control CreateHeaderLayout()
+        {
+            BufferedTableLayoutPanel layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 5,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 178F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
-        private System.Windows.Forms.Panel topPanel;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label lblversion;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Panel botPanel;
-        private MoonList listApps;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.NotifyIcon launcherIcon;
-        private System.Windows.Forms.ContextMenuStrip launcherMenu;
-        private System.Windows.Forms.TextBox txtAppTitle;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtAppLink;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Panel panelApps;
-        private System.Windows.Forms.Panel panelAddApp;
-        private System.Windows.Forms.Button btnLocate;
-        private System.Windows.Forms.Panel panelOptions;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.RadioButton radioMinimal;
-        private System.Windows.Forms.RadioButton radioCaramel;
-        private System.Windows.Forms.RadioButton radioLime;
-        private System.Windows.Forms.RadioButton radioMagma;
-        private System.Windows.Forms.RadioButton radioOcean;
-        private System.Windows.Forms.RadioButton radioZerg;
-        private MoonCheck checkAutoStart;
-        private System.Windows.Forms.Button btnUpdate;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.TextBox txtParams;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button btnSort;
-        private System.Windows.Forms.Label label8;
-        private MoonBox groupBox;
-        private System.Windows.Forms.Button btnGroups;
-        private System.Windows.Forms.ContextMenuStrip helperMenu;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem locateFileToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ToolStripMenuItem sortByAZToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem deleteAllToolStripMenuItem;
+            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.Margin = new Padding(0, 0, 8, 0);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+
+            // Keep the product name and version on one line while allowing the
+            // layout engine to size both labels correctly at every DPI.
+            TableLayoutPanel identity = new TableLayoutPanel
+            {
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Anchor = AnchorStyles.Left,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Color.Transparent
+            };
+            identity.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            identity.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            identity.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+
+            // Use font metrics to align the text baselines rather than the label
+            // rectangles. This keeps the smaller version label visually aligned
+            // with the Mint title while the identity block centers beside the logo.
+            label2.AutoSize = true;
+            label2.Dock = DockStyle.None;
+            label2.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            label2.TextAlign = ContentAlignment.MiddleLeft;
+            label2.Padding = Padding.Empty;
+            label2.UseMnemonic = false;
+            label2.Font = Fluent.Display(20F);
+            label2.Margin = Padding.Empty;
+
+            lblversion.AutoSize = true;
+            lblversion.Dock = DockStyle.None;
+            lblversion.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            lblversion.TextAlign = ContentAlignment.MiddleLeft;
+            lblversion.Padding = Padding.Empty;
+            lblversion.UseMnemonic = false;
+            lblversion.Font = Fluent.Ui(8.5F);
+            int baselineOffset = GetBaselineOffset96(label2.Font) - GetBaselineOffset96(lblversion.Font);
+            lblversion.Margin = new Padding(8, Math.Max(0, baselineOffset), 0, 0);
+
+            identity.Controls.Add(label2, 0, 0);
+            identity.Controls.Add(lblversion, 1, 0);
+
+            BufferedTableLayoutPanel settingsHost = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            settingsHost.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            settingsHost.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            btnOptions.Anchor = AnchorStyles.None;
+            btnOptions.Margin = new Padding(0);
+            settingsHost.Controls.Add(btnOptions, 0, 0);
+
+            BufferedTableLayoutPanel updateHost = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            updateHost.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            updateHost.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            btnUpdate.Anchor = AnchorStyles.None;
+            btnUpdate.Margin = new Padding(0);
+            btnUpdate.Size = new Size(166, 34);
+            updateHost.Controls.Add(btnUpdate, 0, 0);
+
+            layout.Controls.Add(pictureBox1, 0, 0);
+            layout.Controls.Add(identity, 1, 0);
+            layout.Controls.Add(new Panel { Dock = DockStyle.Fill, Margin = new Padding(0) }, 2, 0);
+            layout.Controls.Add(settingsHost, 3, 0);
+            layout.Controls.Add(updateHost, 4, 0);
+            return layout;
+        }
+
+        private Control CreateContentLayout()
+        {
+            BufferedTableLayoutPanel layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, Fluent.Metrics.SectionSpacing));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            // Use an explicit spacer column rather than control margins. Both cards
+            // therefore fill the same row and have identical top/bottom edges.
+            panelAddApp.Margin = Padding.Empty;
+            panelApps.Margin = Padding.Empty;
+            layout.Controls.Add(panelAddApp, 0, 0);
+            layout.Controls.Add(new Panel
+            {
+                Dock = DockStyle.Fill,
+                Margin = Padding.Empty,
+                BackColor = Options.BackgroundColor
+            }, 1, 0);
+            layout.Controls.Add(panelApps, 2, 0);
+            return layout;
+        }
+
+        private Control CreateAddAppLayout()
+        {
+            InputBox fileInput = CreateInput(txtAppLink, Fluent.Glyphs.AppFile, "Application file path");
+            fileInput.AddTrailing(btnLocate);
+            InputBox titleInput = CreateInput(txtAppTitle, Fluent.Glyphs.DisplayName, "Application display name");
+            InputBox paramsInput = CreateInput(txtParams, Fluent.Glyphs.Tag, "Command-line parameters");
+
+            BufferedTableLayoutPanel addHeader = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            addHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            addHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 124F));
+            addHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            label1.AutoSize = false;
+            label1.Dock = DockStyle.Fill;
+            label1.TextAlign = ContentAlignment.MiddleLeft;
+            label1.Font = Fluent.Display(15F);
+            label1.Margin = new Padding(0);
+            btnDiscover.Dock = DockStyle.Right;
+            btnDiscover.Anchor = AnchorStyles.Right;
+            btnDiscover.Margin = new Padding(0);
+            addHeader.Controls.Add(label1, 0, 0);
+            addHeader.Controls.Add(btnDiscover, 1, 0);
+
+            BufferedTableLayoutPanel groupHeader = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            groupHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            groupHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 108F));
+            groupHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            btnGroups.Dock = DockStyle.Right;
+            btnGroups.Anchor = AnchorStyles.Right;
+            btnGroups.Size = new Size(100, Fluent.Metrics.ButtonHeight);
+            btnGroups.Margin = new Padding(0);
+            groupHeader.Controls.Add(label8, 0, 0);
+            groupHeader.Controls.Add(btnGroups, 1, 0);
+
+            BufferedTableLayoutPanel addLayout = new BufferedTableLayoutPanel
+            {
+                Name = "addApplicationLayout",
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 15,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            addLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+
+            // Explicit spacer rows keep every field distinct while the controls themselves
+            // remain Fill-docked and resize only within their assigned cells.
+            float[] rows = {
+                40F,
+                24F,
+                14F,
+                Fluent.Metrics.FieldLabelHeight,
+                Fluent.Metrics.FieldHeight,
+                Fluent.Metrics.FieldSpacing,
+                Fluent.Metrics.FieldLabelHeight,
+                Fluent.Metrics.FieldHeight,
+                Fluent.Metrics.FieldSpacing,
+                Fluent.Metrics.FieldLabelHeight,
+                Fluent.Metrics.FieldHeight,
+                Fluent.Metrics.FieldSpacing,
+                Fluent.Metrics.ButtonHeight,
+                Fluent.Metrics.ButtonHeight
+            };
+            foreach (float row in rows)
+                addLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, row));
+            addLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            BufferedTableLayoutPanel groupActions = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            groupActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            groupActions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 152F));
+            groupActions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            groupBox.Dock = DockStyle.Fill;
+            groupBox.Margin = new Padding(0, 0, 10, 0);
+            btnAdd.Dock = DockStyle.Fill;
+            btnAdd.Margin = new Padding(0);
+            groupActions.Controls.Add(groupBox, 0, 0);
+            groupActions.Controls.Add(btnAdd, 1, 0);
+
+            lblAddDescription.AutoSize = false;
+            lblAddDescription.Dock = DockStyle.Fill;
+            lblAddDescription.TextAlign = ContentAlignment.MiddleLeft;
+            lblAddDescription.Font = Fluent.Ui(9F);
+            lblAddDescription.Margin = new Padding(0);
+
+            label5.AutoSize = label4.AutoSize = label7.AutoSize = label8.AutoSize = false;
+            label5.Dock = label4.Dock = label7.Dock = label8.Dock = DockStyle.Fill;
+            label5.TextAlign = label4.TextAlign = label7.TextAlign = label8.TextAlign = ContentAlignment.MiddleLeft;
+            label5.Font = label4.Font = label7.Font = label8.Font = Fluent.Ui(9.5F);
+            label5.Margin = label4.Margin = label7.Margin = label8.Margin = new Padding(0);
+
+            addLayout.Controls.Add(addHeader, 0, 0);
+            addLayout.Controls.Add(lblAddDescription, 0, 1);
+            addLayout.Controls.Add(label5, 0, 3);
+            addLayout.Controls.Add(fileInput, 0, 4);
+            addLayout.Controls.Add(label4, 0, 6);
+            addLayout.Controls.Add(titleInput, 0, 7);
+            addLayout.Controls.Add(label7, 0, 9);
+            addLayout.Controls.Add(paramsInput, 0, 10);
+            addLayout.Controls.Add(groupHeader, 0, 12);
+            addLayout.Controls.Add(groupActions, 0, 13);
+
+            DropHintLabel dropZone = new DropHintLabel
+            {
+                Name = "dropApplicationHint",
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0, 14, 0, 0),
+                HintText = "Drop an application here",
+                Text = "Drop an application here",
+                Subtitle = "Drag an executable or shortcut into this area to add it quickly.",
+                Tag = "secondary",
+                AllowDrop = true
+            };
+            dropZone.DragEnter += MainForm_DragEnter;
+            dropZone.DragDrop += MainForm_DragDrop;
+            addLayout.Controls.Add(dropZone, 0, 14);
+            return addLayout;
+        }
+
+        private Control CreateAppsLayout()
+        {
+            BufferedTableLayoutPanel layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 4,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+
+            BufferedTableLayoutPanel heading = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 4,
+                RowCount = 1,
+                Margin = new Padding(0)
+            };
+            heading.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            heading.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            heading.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            heading.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
+            heading.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 108F));
+            label3.AutoSize = true;
+            label3.Dock = DockStyle.None;
+            label3.Anchor = AnchorStyles.Left;
+            label3.TextAlign = ContentAlignment.MiddleLeft;
+            btnFindDuplicates.Anchor = AnchorStyles.Right;
+            btnSort.Anchor = AnchorStyles.Right;
+
+            InputBox searchInput = CreateInput(txtSearch, Fluent.Glyphs.Search, "Search by name, path or group");
+            searchInput.Margin = new Padding(10, 3, 10, 3);
+            heading.Controls.Add(label3, 0, 0);
+            heading.Controls.Add(searchInput, 1, 0);
+            heading.Controls.Add(btnFindDuplicates, 2, 0);
+            heading.Controls.Add(btnSort, 3, 0);
+
+            BufferedTableLayoutPanel filters = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 4,
+                RowCount = 1,
+                Margin = new Padding(0, 0, 0, 8),
+                Padding = Padding.Empty
+            };
+            filters.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            filters.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+            filters.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28F));
+            filters.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            filters.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            groupFilter.Dock = DockStyle.Fill;
+            availabilityFilter.Dock = DockStyle.Fill;
+            favoriteFilter.Dock = DockStyle.Fill;
+            btnRemoveOrphans.Dock = DockStyle.None;
+            btnRemoveOrphans.Anchor = AnchorStyles.Right;
+            filters.Controls.Add(groupFilter, 0, 0);
+            filters.Controls.Add(availabilityFilter, 1, 0);
+            filters.Controls.Add(favoriteFilter, 2, 0);
+            filters.Controls.Add(btnRemoveOrphans, 3, 0);
+
+            BufferedListPanel listHost = new BufferedListPanel
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0, 0, 0, 10),
+                BackColor = Fluent.Menu
+            };
+            listHost.Controls.Add(listApps);
+            listHost.Controls.Add(lblNoApps);
+
+            BufferedTableLayoutPanel actions = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 6,
+                RowCount = 1,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 8F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 8F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
+            actions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            btnLaunch.Dock = DockStyle.Fill;
+            btnEdit.Dock = DockStyle.Fill;
+            btnDelete.Dock = DockStyle.Fill;
+            btnLaunch.Margin = btnEdit.Margin = btnDelete.Margin = new Padding(0);
+            actions.Controls.Add(btnLaunch, 1, 0);
+            actions.Controls.Add(btnEdit, 3, 0);
+            actions.Controls.Add(btnDelete, 5, 0);
+
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
+            layout.Controls.Add(heading, 0, 0);
+            layout.Controls.Add(filters, 0, 1);
+            layout.Controls.Add(listHost, 0, 2);
+            layout.Controls.Add(actions, 0, 3);
+            return layout;
+        }
+
+        private static int GetBaselineOffset96(Font font)
+        {
+            FontFamily family = font.FontFamily;
+            int emHeight = family.GetEmHeight(font.Style);
+            if (emHeight <= 0) return 0;
+
+            int ascent = family.GetCellAscent(font.Style);
+            return (int)Math.Round(font.SizeInPoints * (96d / 72d) * ascent / emHeight,
+                MidpointRounding.AwayFromZero);
+        }
+
+        private static InputBox CreateInput(FluentTextBox editor, string glyph, string accessibleName)
+        {
+            InputBox input = new InputBox
+            {
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0),
+                Height = Fluent.Metrics.FieldHeight,
+                AccessibleName = accessibleName
+            };
+            editor.Dock = DockStyle.None;
+            editor.Margin = new Padding(0);
+            editor.AccessibleName = accessibleName;
+            editor.Font = Fluent.Ui(9.5F);
+            input.SetLeading(new IconLabel
+            {
+                Glyph = glyph,
+                Fallback = "•",
+                IconSize = 12F,
+                Size = new Size(24, 24),
+                ForeColor = Fluent.TextSecondary
+            });
+            input.SetEditor(editor);
+            return input;
+        }
     }
 }
-

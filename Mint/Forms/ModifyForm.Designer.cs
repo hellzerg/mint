@@ -1,271 +1,337 @@
-﻿namespace Mint
+﻿using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Mint
 {
     partial class ModifyForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
+        private FluentLabel label1;
+        private FluentLabel lblDescription;
+        private FluentLabel label2;
+        private FluentLabel label4;
+        private FluentLabel label7;
+        private FluentLabel label8;
+        private FluentLabel lblLaunchBehavior;
+        private FluentTextBox txtAppTitle;
+        private FluentTextBox txtParams;
+        private FluentTextBox txtLink;
+        private MoonSelect groupBox;
+        private ModernButton btnSave;
+        private ModernButton btnCancel;
+        private ModernButton btnLocate;
+        private ModernButton btnOpenLocation;
+        private MoonCheck chkRunAsAdmin;
+        private MoonCheck chkRunOnStartup;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.txtAppTitle = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.txtParams = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txtLink = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.btnLocate = new System.Windows.Forms.Button();
-            this.label8 = new System.Windows.Forms.Label();
-            this.groupBox = new Mint.MoonBox();
-            this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label1.Location = new System.Drawing.Point(9, 7);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(203, 28);
-            this.label1.TabIndex = 85;
-            this.label1.Tag = "themeable";
-            this.label1.Text = "Modify an app entry:";
-            // 
-            // btnSave
-            // 
-            this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnSave.FlatAppearance.BorderSize = 0;
-            this.btnSave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(245, 255);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 31);
-            this.btnSave.TabIndex = 90;
-            this.btnSave.Tag = "themeable";
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // txtAppTitle
-            // 
-            this.txtAppTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtAppTitle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtAppTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAppTitle.ForeColor = System.Drawing.Color.White;
-            this.txtAppTitle.Location = new System.Drawing.Point(14, 72);
-            this.txtAppTitle.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAppTitle.Name = "txtAppTitle";
-            this.txtAppTitle.Size = new System.Drawing.Size(306, 25);
-            this.txtAppTitle.TabIndex = 94;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.Silver;
-            this.label4.Location = new System.Drawing.Point(10, 51);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(66, 19);
-            this.label4.TabIndex = 92;
-            this.label4.Tag = "";
-            this.label4.Text = "App title:";
-            // 
-            // btnCancel
-            // 
-            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCancel.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(167, 255);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(2);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 31);
-            this.btnCancel.TabIndex = 96;
-            this.btnCancel.Tag = "themeable";
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // txtParams
-            // 
-            this.txtParams.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtParams.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtParams.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtParams.ForeColor = System.Drawing.Color.White;
-            this.txtParams.Location = new System.Drawing.Point(15, 222);
-            this.txtParams.Margin = new System.Windows.Forms.Padding(2);
-            this.txtParams.Name = "txtParams";
-            this.txtParams.Size = new System.Drawing.Size(305, 25);
-            this.txtParams.TabIndex = 98;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.Silver;
-            this.label7.Location = new System.Drawing.Point(10, 199);
-            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(147, 19);
-            this.label7.TabIndex = 97;
-            this.label7.Tag = "";
-            this.label7.Text = "Parameters (optional)";
-            // 
-            // txtLink
-            // 
-            this.txtLink.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.txtLink.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtLink.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLink.ForeColor = System.Drawing.Color.White;
-            this.txtLink.Location = new System.Drawing.Point(14, 121);
-            this.txtLink.Margin = new System.Windows.Forms.Padding(2);
-            this.txtLink.Name = "txtLink";
-            this.txtLink.Size = new System.Drawing.Size(271, 25);
-            this.txtLink.TabIndex = 100;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.Silver;
-            this.label2.Location = new System.Drawing.Point(10, 100);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(90, 19);
-            this.label2.TabIndex = 99;
-            this.label2.Tag = "";
-            this.label2.Text = "Relocate app";
-            // 
-            // btnLocate
-            // 
-            this.btnLocate.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnLocate.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.btnLocate.FlatAppearance.BorderSize = 0;
-            this.btnLocate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnLocate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.btnLocate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLocate.ForeColor = System.Drawing.Color.White;
-            this.btnLocate.Location = new System.Drawing.Point(289, 121);
-            this.btnLocate.Margin = new System.Windows.Forms.Padding(2);
-            this.btnLocate.Name = "btnLocate";
-            this.btnLocate.Size = new System.Drawing.Size(31, 25);
-            this.btnLocate.TabIndex = 101;
-            this.btnLocate.Tag = "themeable";
-            this.btnLocate.Text = "...";
-            this.btnLocate.UseVisualStyleBackColor = false;
-            this.btnLocate.Click += new System.EventHandler(this.btnLocate_Click);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.Silver;
-            this.label8.Location = new System.Drawing.Point(11, 148);
-            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(115, 19);
-            this.label8.TabIndex = 103;
-            this.label8.Tag = "";
-            this.label8.Text = "Group (optional)";
-            // 
-            // groupBox
-            // 
-            this.groupBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.groupBox.BorderColor = System.Drawing.Color.Gray;
-            this.groupBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.groupBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.groupBox.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox.ForeColor = System.Drawing.Color.White;
-            this.groupBox.FormattingEnabled = true;
-            this.groupBox.Location = new System.Drawing.Point(15, 171);
-            this.groupBox.Name = "groupBox";
-            this.groupBox.Size = new System.Drawing.Size(305, 25);
-            this.groupBox.TabIndex = 102;
-            // 
-            // ModifyForm
-            // 
-            this.AcceptButton = this.btnSave;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(331, 297);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.groupBox);
-            this.Controls.Add(this.btnLocate);
-            this.Controls.Add(this.txtLink);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.txtParams);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.txtAppTitle);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label1);
-            this.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ForeColor = System.Drawing.Color.White;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "ModifyForm";
-            this.ShowIcon = false;
-            this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Load += new System.EventHandler(this.ModifyForm_Load);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            components = new Container();
+            label1 = new FluentLabel();
+            lblDescription = new FluentLabel();
+            label2 = new FluentLabel();
+            label4 = new FluentLabel();
+            label7 = new FluentLabel();
+            label8 = new FluentLabel();
+            lblLaunchBehavior = new FluentLabel();
+            txtAppTitle = new FluentTextBox();
+            txtParams = new FluentTextBox();
+            txtLink = new FluentTextBox();
+            groupBox = new MoonSelect();
+            btnSave = new ModernButton();
+            btnCancel = new ModernButton();
+            btnLocate = new ModernButton();
+            btnOpenLocation = new ModernButton();
+            chkRunAsAdmin = new MoonCheck();
+            chkRunOnStartup = new MoonCheck();
 
+            SuspendLayout();
+
+            label1.Name = "label1";
+            label1.Text = "Edit application";
+            label1.AutoSize = true;
+            label1.Font = Fluent.Display(20F);
+            label1.Tag = Options.ThemeFlag;
+            label1.Margin = Padding.Empty;
+            label1.Padding = Padding.Empty;
+
+            lblDescription.Name = "lblDescription";
+            lblDescription.Text = "Manage the application details and launch behavior.";
+            lblDescription.AutoSize = true;
+            lblDescription.Font = Fluent.Ui(9F);
+            lblDescription.Tag = "secondary";
+            lblDescription.Margin = new Padding(0, 3, 0, 0);
+            lblDescription.Padding = Padding.Empty;
+
+            ConfigureFieldLabel(label2, "Application file");
+            ConfigureFieldLabel(label4, "Display name");
+            ConfigureFieldLabel(label7, "Parameters (optional)");
+            ConfigureFieldLabel(label8, "Group");
+
+            txtLink.Name = "txtLink";
+            txtLink.AccessibleName = "Application file path";
+            txtLink.Font = Fluent.Ui(9.5F);
+            txtLink.Margin = Padding.Empty;
+
+            txtAppTitle.Name = "txtAppTitle";
+            txtAppTitle.AccessibleName = "Application display name";
+            txtAppTitle.Font = Fluent.Ui(9.5F);
+            txtAppTitle.Margin = Padding.Empty;
+
+            txtParams.Name = "txtParams";
+            txtParams.AccessibleName = "Application command-line parameters";
+            txtParams.Font = Fluent.Ui(9.5F);
+            txtParams.Margin = Padding.Empty;
+
+            btnLocate.Name = "btnLocate";
+            btnLocate.Text = "Browse";
+            btnLocate.Variant = ButtonVariant.Subtle;
+            btnLocate.Size = new Size(78, 32);
+            btnLocate.Margin = Padding.Empty;
+            btnLocate.Click += btnLocate_Click;
+
+            btnOpenLocation.Name = "btnOpenLocation";
+            btnOpenLocation.Text = string.Empty;
+            btnOpenLocation.Glyph = Fluent.Glyphs.Folder;
+            btnOpenLocation.Variant = ButtonVariant.Subtle;
+            btnOpenLocation.Size = new Size(34, 32);
+            btnOpenLocation.Margin = Padding.Empty;
+            btnOpenLocation.AccessibleName = "Show application in File Explorer";
+            btnOpenLocation.Click += btnOpenLocation_Click;
+
+            InputBox fileInput = CreateInput(txtLink, Fluent.Glyphs.AppFile, "Application file path");
+            fileInput.AddTrailing(btnOpenLocation);
+            fileInput.AddTrailing(btnLocate);
+
+            InputBox titleInput = CreateInput(txtAppTitle, Fluent.Glyphs.DisplayName, "Application display name");
+            InputBox paramsInput = CreateInput(txtParams, Fluent.Glyphs.Tag, "Command-line parameters");
+
+            groupBox.Name = "groupBox";
+            groupBox.Dock = DockStyle.Fill;
+            groupBox.AccessibleName = "Application group";
+            groupBox.PlaceholderText = "No group";
+            groupBox.Margin = Padding.Empty;
+
+            Card detailsCard = new Card
+            {
+                Name = "detailsCard",
+                Dock = DockStyle.Fill,
+                Padding = new Padding(Fluent.Metrics.CardPadding),
+                Margin = Padding.Empty,
+                Radius = Fluent.Metrics.CardRadius
+            };
+            TableLayoutPanel fields = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 12,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldLabelHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldSpacing));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldLabelHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldSpacing));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldLabelHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldSpacing));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldLabelHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.FieldHeight));
+            fields.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            fields.Controls.Add(label2, 0, 0);
+            fields.Controls.Add(fileInput, 0, 1);
+            fields.Controls.Add(label4, 0, 3);
+            fields.Controls.Add(titleInput, 0, 4);
+            fields.Controls.Add(label7, 0, 6);
+            fields.Controls.Add(paramsInput, 0, 7);
+            fields.Controls.Add(label8, 0, 9);
+            fields.Controls.Add(groupBox, 0, 10);
+            detailsCard.Controls.Add(fields);
+
+            lblLaunchBehavior.Name = "lblLaunchBehavior";
+            lblLaunchBehavior.Text = "Launch behavior";
+            lblLaunchBehavior.AutoSize = true;
+            lblLaunchBehavior.Font = Fluent.UiSemibold(10.5F);
+            lblLaunchBehavior.Tag = "text";
+            lblLaunchBehavior.Margin = Padding.Empty;
+
+            chkRunAsAdmin.Name = "chkRunAsAdmin";
+            chkRunAsAdmin.Text = "Run as administrator";
+            chkRunAsAdmin.Style = CheckStyle.Checkbox;
+            chkRunAsAdmin.Dock = DockStyle.Fill;
+            chkRunAsAdmin.AccessibleName = "Run as administrator";
+            chkRunAsAdmin.Margin = Padding.Empty;
+            chkRunAsAdmin.Font = Fluent.Ui(9.5F);
+
+            chkRunOnStartup.Name = "chkRunOnStartup";
+            chkRunOnStartup.Text = "Launch when Mint starts";
+            chkRunOnStartup.Style = CheckStyle.Checkbox;
+            chkRunOnStartup.Dock = DockStyle.Fill;
+            chkRunOnStartup.AccessibleName = "Launch when Mint starts";
+            chkRunOnStartup.Margin = Padding.Empty;
+            chkRunOnStartup.Font = Fluent.Ui(9.5F);
+
+            Card behaviorCard = new Card
+            {
+                Name = "behaviorCard",
+                Dock = DockStyle.Fill,
+                Padding = new Padding(18, 12, 18, 12),
+                Margin = Padding.Empty,
+                Radius = Fluent.Metrics.CardRadius
+            };
+            TableLayoutPanel behaviorLayout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            behaviorLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            behaviorLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            behaviorLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            TableLayoutPanel checks = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            checks.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            checks.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            checks.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            checks.Controls.Add(chkRunAsAdmin, 0, 0);
+            checks.Controls.Add(chkRunOnStartup, 1, 0);
+            behaviorLayout.Controls.Add(lblLaunchBehavior, 0, 0);
+            behaviorLayout.Controls.Add(checks, 0, 1);
+            behaviorCard.Controls.Add(behaviorLayout);
+
+            btnCancel.Name = "btnCancel";
+            btnCancel.Text = "Cancel";
+            btnCancel.Variant = ButtonVariant.Secondary;
+            btnCancel.Size = new Size(100, Fluent.Metrics.ButtonHeight);
+            btnCancel.DialogResult = DialogResult.Cancel;
+            btnCancel.Margin = new Padding(0, 0, 10, 0);
+            btnCancel.Click += btnCancel_Click;
+
+            btnSave.Name = "btnSave";
+            btnSave.Text = "Save changes";
+            btnSave.Glyph = Fluent.Glyphs.Checkmark;
+            btnSave.Variant = ButtonVariant.Primary;
+            btnSave.Size = new Size(136, Fluent.Metrics.ButtonHeight);
+            btnSave.Margin = Padding.Empty;
+            btnSave.Click += btnSave_Click;
+
+            FlowLayoutPanel actions = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.RightToLeft,
+                WrapContents = false,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            actions.Controls.Add(btnSave);
+            actions.Controls.Add(btnCancel);
+
+            FlowLayoutPanel titleBlock = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            titleBlock.Controls.Add(label1);
+            titleBlock.Controls.Add(lblDescription);
+
+            TableLayoutPanel layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(Fluent.Metrics.WindowPadding),
+                ColumnCount = 1,
+                RowCount = 5,
+                Margin = Padding.Empty
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 350F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 112F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            layout.Controls.Add(titleBlock, 0, 0);
+            layout.Controls.Add(detailsCard, 0, 1);
+            layout.Controls.Add(behaviorCard, 0, 2);
+            layout.Controls.Add(actions, 0, 4);
+
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Options.BackgroundColor;
+            ClientSize = new Size(700, 700);
+            MinimumSize = new Size(620, 620);
+            Font = Fluent.Ui(9.5F);
+            ForeColor = Options.TextColor;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "ModifyForm";
+            ShowIcon = false;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Edit application";
+            Controls.Add(layout);
+            AcceptButton = btnSave;
+            CancelButton = btnCancel;
+            ResumeLayout(false);
         }
 
-        #endregion
+        private static void ConfigureFieldLabel(FluentLabel label, string text)
+        {
+            label.Text = text;
+            label.AutoSize = false;
+            label.Dock = DockStyle.Fill;
+            label.TextAlign = ContentAlignment.MiddleLeft;
+            label.Font = Fluent.Ui(9F);
+            label.Tag = "secondary";
+            label.Margin = Padding.Empty;
+            label.Padding = Padding.Empty;
+        }
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.TextBox txtAppTitle;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.TextBox txtParams;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtLink;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button btnLocate;
-        private System.Windows.Forms.Label label8;
-        private MoonBox groupBox;
+        private static InputBox CreateInput(FluentTextBox editor, string glyph, string accessibleName)
+        {
+            InputBox input = new InputBox
+            {
+                Dock = DockStyle.Fill,
+                Height = Fluent.Metrics.FieldHeight,
+                Margin = Padding.Empty
+            };
+            input.AccessibleName = accessibleName;
+            input.SetLeading(new IconLabel
+            {
+                Glyph = glyph,
+                Fallback = "•",
+                IconSize = 12F,
+                Size = new Size(24, 24),
+                ForeColor = Fluent.TextSecondary
+            });
+            input.SetEditor(editor);
+            return input;
+        }
     }
 }

@@ -1,149 +1,247 @@
-﻿namespace Mint
+using System;
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Mint
 {
     partial class AboutForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
+        private ModernButton button7;
+        private PictureBox pictureBox1;
+        private ModernButton l2;
+        private FluentLabel l1;
+        private FluentLabel lblDescription;
+        private FluentLabel lblVersion;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutForm));
-            this.button7 = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.t1 = new System.Windows.Forms.Timer(this.components);
-            this.t2 = new System.Windows.Forms.Timer(this.components);
-            this.l2 = new System.Windows.Forms.LinkLabel();
-            this.l1 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // button7
-            // 
-            this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button7.BackColor = System.Drawing.Color.DodgerBlue;
-            this.button7.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
-            this.button7.FlatAppearance.BorderSize = 0;
-            this.button7.FlatAppearance.MouseDownBackColor = System.Drawing.Color.RoyalBlue;
-            this.button7.FlatAppearance.MouseOverBackColor = System.Drawing.Color.RoyalBlue;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.ForeColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(306, 10);
-            this.button7.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(71, 31);
-            this.button7.TabIndex = 41;
-            this.button7.Tag = "themeable";
-            this.button7.Text = "OK";
-            this.button7.UseVisualStyleBackColor = false;
-            this.button7.Click += new System.EventHandler(this.button7_Click);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(10, 10);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(88, 86);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 40;
-            this.pictureBox1.TabStop = false;
-            // 
-            // t1
-            // 
-            this.t1.Interval = 350;
-            this.t1.Tick += new System.EventHandler(this.t1_Tick);
-            // 
-            // t2
-            // 
-            this.t2.Interval = 350;
-            this.t2.Tick += new System.EventHandler(this.t2_Tick);
-            // 
-            // l2
-            // 
-            this.l2.ActiveLinkColor = System.Drawing.Color.RoyalBlue;
-            this.l2.AutoSize = true;
-            this.l2.Font = new System.Drawing.Font("Segoe UI Semibold", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.l2.LinkColor = System.Drawing.Color.DodgerBlue;
-            this.l2.Location = new System.Drawing.Point(102, 70);
-            this.l2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.l2.Name = "l2";
-            this.l2.Size = new System.Drawing.Size(0, 25);
-            this.l2.TabIndex = 60;
-            this.l2.Tag = "themeable";
-            this.l2.VisitedLinkColor = System.Drawing.Color.DodgerBlue;
-            this.l2.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.l2_LinkClicked);
-            // 
-            // l1
-            // 
-            this.l1.AutoSize = true;
-            this.l1.Font = new System.Drawing.Font("Segoe UI Semibold", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.l1.ForeColor = System.Drawing.Color.White;
-            this.l1.Location = new System.Drawing.Point(102, 7);
-            this.l1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.l1.Name = "l1";
-            this.l1.Size = new System.Drawing.Size(0, 25);
-            this.l1.TabIndex = 59;
-            // 
-            // AboutForm
-            // 
-            this.AcceptButton = this.button7;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(20)))), ((int)(((byte)(20)))));
-            this.CancelButton = this.button7;
-            this.ClientSize = new System.Drawing.Size(387, 108);
-            this.Controls.Add(this.l2);
-            this.Controls.Add(this.l1);
-            this.Controls.Add(this.button7);
-            this.Controls.Add(this.pictureBox1);
-            this.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ForeColor = System.Drawing.Color.White;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "AboutForm";
-            this.ShowIcon = false;
-            this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "About";
-            this.Load += new System.EventHandler(this.About_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            components = new Container();
+            button7 = new ModernButton();
+            pictureBox1 = new PictureBox();
+            l2 = new ModernButton();
+            l1 = new FluentLabel();
+            lblDescription = new FluentLabel();
+            lblVersion = new FluentLabel();
 
+            SuspendLayout();
+            ((ISupportInitialize)pictureBox1).BeginInit();
+
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(42, 42);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.Anchor = AnchorStyles.None;
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Margin = Padding.Empty;
+            pictureBox1.TabStop = false;
+            pictureBox1.AccessibleName = "Mint logo";
+
+            l1.Name = "l1";
+            l1.Text = "Mint";
+            l1.AutoSize = true;
+            l1.Dock = DockStyle.None;
+            l1.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            l1.Font = Fluent.Display(20F);
+            l1.ForeColor = Fluent.AccentText;
+            l1.Tag = Options.ThemeFlag;
+            l1.TextAlign = ContentAlignment.MiddleLeft;
+            l1.UseMnemonic = false;
+            l1.Padding = Padding.Empty;
+            l1.Margin = Padding.Empty;
+
+            lblVersion.Name = "lblVersion";
+            lblVersion.Text = "Version 1.8";
+            lblVersion.AutoSize = true;
+            lblVersion.Dock = DockStyle.None;
+            lblVersion.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            lblVersion.Tag = "secondary";
+            lblVersion.Font = Fluent.Ui(8.5F);
+            lblVersion.TextAlign = ContentAlignment.MiddleLeft;
+            lblVersion.UseMnemonic = false;
+            lblVersion.Padding = Padding.Empty;
+            lblVersion.Margin = new Padding(8, Math.Max(0, GetBaselineOffset96(l1.Font) - GetBaselineOffset96(lblVersion.Font)), 0, 0);
+
+            lblDescription.Name = "lblDescription";
+            lblDescription.Text = "A lightweight launcher for your desktop applications.";
+            lblDescription.AutoSize = false;
+            lblDescription.Dock = DockStyle.Fill;
+            lblDescription.Tag = "secondary";
+            lblDescription.Font = Fluent.Ui(10F);
+            lblDescription.TextAlign = ContentAlignment.MiddleLeft;
+            lblDescription.UseMnemonic = false;
+            lblDescription.Padding = Padding.Empty;
+            lblDescription.Margin = new Padding(0, 4, 0, 0);
+
+            l2.Name = "l2";
+            l2.Text = "View project on GitHub";
+            l2.Glyph = Fluent.Glyphs.Link;
+            l2.Variant = ButtonVariant.Secondary;
+            l2.Margin = Padding.Empty;
+            l2.Click += l2_Click;
+            l2.AccessibleName = "View Mint on GitHub";
+            l2.TabIndex = 0;
+
+            button7.Name = "button7";
+            button7.Text = "Close";
+            button7.Variant = ButtonVariant.Primary;
+            button7.Margin = Padding.Empty;
+            button7.DialogResult = DialogResult.Cancel;
+            button7.Click += button7_Click;
+            button7.AccessibleName = "Close About Mint";
+            button7.TabIndex = 1;
+
+            BufferedTableLayoutPanel identity = new BufferedTableLayoutPanel
+            {
+                Name = "identity",
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Anchor = AnchorStyles.Left,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Color.Transparent
+            };
+            identity.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            identity.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            identity.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            identity.Controls.Add(l1, 0, 0);
+            identity.Controls.Add(lblVersion, 1, 0);
+
+            BufferedTableLayoutPanel details = new BufferedTableLayoutPanel
+            {
+                Name = "details",
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 4,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            details.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            details.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            details.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            details.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            details.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            details.Controls.Add(identity, 0, 1);
+            details.Controls.Add(lblDescription, 0, 2);
+
+            BufferedTableLayoutPanel content = new BufferedTableLayoutPanel
+            {
+                Name = "content",
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            content.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 74F));
+            content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            content.Controls.Add(pictureBox1, 0, 0);
+            content.Controls.Add(details, 1, 0);
+
+            BufferedTableLayoutPanel actions = new BufferedTableLayoutPanel
+            {
+                Name = "actions",
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = new Padding(0, 10, 0, 0),
+                BackColor = Fluent.Surface
+            };
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            actions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            l2.Dock = DockStyle.Fill;
+            l2.Margin = new Padding(0, 0, 6, 0);
+            button7.Dock = DockStyle.Fill;
+            button7.Margin = new Padding(6, 0, 0, 0);
+            actions.Controls.Add(l2, 0, 0);
+            actions.Controls.Add(button7, 1, 0);
+
+            BufferedTableLayoutPanel cardLayout = new BufferedTableLayoutPanel
+            {
+                Name = "cardLayout",
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Fluent.Surface
+            };
+            cardLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            cardLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            cardLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, Fluent.Metrics.ButtonHeight + 10F));
+            cardLayout.Controls.Add(content, 0, 0);
+            cardLayout.Controls.Add(actions, 0, 1);
+
+            Card contentCard = new Card
+            {
+                Name = "contentCard",
+                Dock = DockStyle.Fill,
+                Padding = new Padding(16),
+                Margin = Padding.Empty,
+                Radius = Fluent.Metrics.CardRadius,
+                BackColor = Fluent.Surface
+            };
+            contentCard.Controls.Add(cardLayout);
+
+            BufferedTableLayoutPanel layout = new BufferedTableLayoutPanel
+            {
+                Name = "layout",
+                Dock = DockStyle.Fill,
+                Padding = new Padding(16),
+                ColumnCount = 1,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                BackColor = Fluent.Background
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.Controls.Add(contentCard, 0, 0);
+
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Fluent.Background;
+            ClientSize = new Size(520, 248);
+            Font = Fluent.Ui(9.5F);
+            ForeColor = Fluent.Text;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "AboutForm";
+            ShowIcon = false;
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "About Mint";
+            Controls.Add(layout);
+            AcceptButton = button7;
+            CancelButton = button7;
+
+            ((ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
         }
 
-        #endregion
+        private static int GetBaselineOffset96(Font font)
+        {
+            FontFamily family = font.FontFamily;
+            int emHeight = family.GetEmHeight(font.Style);
+            if (emHeight <= 0) return 0;
 
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Timer t1;
-        private System.Windows.Forms.Timer t2;
-        private System.Windows.Forms.LinkLabel l2;
-        private System.Windows.Forms.Label l1;
+            int ascent = family.GetCellAscent(font.Style);
+            return (int)System.Math.Round(font.SizeInPoints * (96d / 72d) * ascent / emHeight,
+                System.MidpointRounding.AwayFromZero);
+        }
     }
 }

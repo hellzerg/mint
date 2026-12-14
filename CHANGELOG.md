@@ -1,3 +1,20 @@
+## [2.0] - 2026-12-14
+- New: UI overhaul update
+- New: Multi-selection support with Ctrl/Shift and bulk application management.
+- New: Bulk group assignment and favorites management.
+- New: Automatic installed application discovery.
+- New: Broken shortcut and duplicate application detection.
+- New: Configuration export/import with JSON validation and conflict detection.
+- New: Automatic timestamped configuration backups and restore.
+- New: Full configuration migration between Windows machines.
+- New: Improved application launch handling, including administrator privileges.
+- Improved: Startup performance through deferred initialization and background processing.
+- Improved: Application list rendering, scrolling and multi-selection.
+- Improved: Groups, favorites, tray menus and application management.
+- Improved: Options and About interfaces with a more consistent Fluent design.
+- Improved: Persistent window placement and application view preferences.
+- Improved: High-DPI handling, UI responsiveness and overall reliability.
+
 ## [1.8] - 2023-01-08
 - New: Mint properly supports DPI scaling now
 - Security: Newtonsoft.JSON updated to latest version

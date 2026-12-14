@@ -5,6 +5,8 @@ VisualStudioVersion = 15.0.27130.2024
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mint", "Mint\Mint.csproj", "{53513363-BE72-4220-AAE7-190F79A24C6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mint.Tests", "Mint.Tests\Mint.Tests.csproj", "{7A7A14C2-A9CF-4693-976D-E25495B8725B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{53513363-BE72-4220-AAE7-190F79A24C6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{53513363-BE72-4220-AAE7-190F79A24C6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{53513363-BE72-4220-AAE7-190F79A24C6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A7A14C2-A9CF-4693-976D-E25495B8725B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A7A14C2-A9CF-4693-976D-E25495B8725B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A7A14C2-A9CF-4693-976D-E25495B8725B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A7A14C2-A9CF-4693-976D-E25495B8725B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

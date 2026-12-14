@@ -1,82 +1,43 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using System.Security.Cryptography;
 
-namespace Mint
-{
-    internal class EmbeddedAssembly
-    {
-        static Dictionary<string, Assembly> _dictionary;
+namespace Mint {
+    internal static class EmbeddedAssembly {
+        private static readonly Dictionary<string, Assembly> Assemblies =
+            new Dictionary<string, Assembly>(StringComparer.OrdinalIgnoreCase);
 
-        internal static void Load(string embeddedResource, string fileName)
+        internal static void Load(string embeddedResource)
         {
-            if (_dictionary == null) _dictionary = new Dictionary<string, Assembly>();
-
-            byte[] bytes = null;
-            Assembly assembly = null;
             Assembly currentAssembly = Assembly.GetExecutingAssembly();
-
             using (Stream stream = currentAssembly.GetManifestResourceStream(embeddedResource))
             {
-                if (stream == null) throw new Exception(embeddedResource + " is not found in Embedded Resources.");
+                if (stream == null)
+                    throw new InvalidOperationException(embeddedResource + " was not found in the embedded resources.");
 
-                bytes = new byte[(int)stream.Length];
-                stream.Read(bytes, 0, (int)stream.Length);
+                if (stream.Length > int.MaxValue)
+                    throw new InvalidOperationException(embeddedResource + " is too large to load.");
 
-                try
+                byte[] bytes = new byte[(int)stream.Length];
+                int offset = 0;
+                while (offset < bytes.Length)
                 {
-                    assembly = Assembly.Load(bytes);
-
-                    _dictionary.Add(assembly.FullName, assembly);
-                    return;
+                    int read = stream.Read(bytes, offset, bytes.Length - offset);
+                    if (read == 0)
+                        throw new EndOfStreamException("The embedded assembly could not be read completely.");
+                    offset += read;
                 }
-                catch { }
+
+                Assembly assembly = Assembly.Load(bytes);
+                Assemblies[assembly.FullName] = assembly;
             }
-
-            bool fileOk = false;
-            string tempFile = string.Empty;
-
-            using (SHA1CryptoServiceProvider sha1 = new SHA1CryptoServiceProvider())
-            {
-                string fileHash = BitConverter.ToString(sha1.ComputeHash(bytes)).Replace("-", string.Empty);
-
-                tempFile = Path.GetTempPath() + fileName;
-
-                if (File.Exists(tempFile))
-                {
-                    byte[] byteArray = File.ReadAllBytes(tempFile);
-                    string fileHash2 = BitConverter.ToString(sha1.ComputeHash(byteArray)).Replace("-", string.Empty);
-
-                    if (fileHash == fileHash2)
-                    {
-                        fileOk = true;
-                    }
-                }
-                else
-                {
-                    fileOk = false;
-                }
-            }
-
-            if (!fileOk)
-            {
-                File.WriteAllBytes(tempFile, bytes);
-            }
-
-            assembly = Assembly.LoadFile(tempFile);
-
-            _dictionary.Add(assembly.FullName, assembly);
         }
 
         internal static Assembly Get(string assemblyFullName)
         {
-            if (_dictionary == null || _dictionary.Count == 0) return null;
-
-            if (_dictionary.ContainsKey(assemblyFullName)) return _dictionary[assemblyFullName];
-
-            return null;
+            Assembly assembly;
+            return Assemblies.TryGetValue(assemblyFullName, out assembly) ? assembly : null;
         }
     }
 }

@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Mint</RootNamespace>
     <AssemblyName>Mint</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
@@ -52,9 +52,31 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controls\MoonList.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <!-- Custom controls and shared helpers introduced by the Fluent UI redesign. -->
+    <Compile Include="AppDataStore.cs" />
+    <Compile Include="ConfigurationBackupStore.cs" />
+    <Compile Include="ConfigurationTransferService.cs" />
+    <Compile Include="AppIconCache.cs" />
+    <Compile Include="Services\ExecutableUpdater.cs" />
+    <Compile Include="Services\ShortcutResolver.cs" />
+    <Compile Include="Services\StartupRegistration.cs" />
+    <Compile Include="Services\InstalledAppDiscoveryService.cs" />
+    <Compile Include="Services\InstalledAppGroupClassifier.cs" />
+    <Compile Include="Branding.cs" />
+    <Compile Include="DpiAwarenessConfiguration.cs" />
+    <Compile Include="Controls\Fluent.cs" />
+    <Compile Include="Controls\Fluent.Windowing.cs" />
+    <Compile Include="Controls\Fluent.Menus.cs" />
+    <Compile Include="Controls\BufferedContainers.cs" />
+    <Compile Include="Controls\ModernButton.cs" />
+    <Compile Include="Controls\ThemeSwatch.cs" />
+    <Compile Include="Controls\IconLabel.cs" />
+    <Compile Include="Controls\InputBox.cs" />
+    <Compile Include="Controls\SurfaceControls.cs" />
+    <Compile Include="Controls\FluentLabel.cs" />
+    <Compile Include="Controls\FluentMessageBox.cs" />
+    <Compile Include="Controls\MoonSelect.cs" />
+    <Compile Include="Controls\MoonList.cs" />
     <Compile Include="Forms\AboutForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -62,12 +84,11 @@
       <DependentUpon>AboutForm.cs</DependentUpon>
     </Compile>
     <Compile Include="AppsStructure.cs" />
+    <Compile Include="AppLookupIndex.cs" />
     <Compile Include="Controls\MoonBox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Controls\MoonCheck.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Include="Controls\MoonCheck.cs" />
     <Compile Include="EmbeddedAssembly.cs" />
     <Compile Include="Enums.cs" />
     <Compile Include="Forms\GroupsForm.cs">
@@ -79,8 +100,53 @@
     <Compile Include="Forms\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\MainForm.Applications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.AppList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Performance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.LauncherMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Shortcuts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Updates.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Events.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.WindowPlacement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Discovery.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DiscoverAppsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DiscoverAppsForm.Designer.cs">
+      <DependentUpon>DiscoverAppsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SettingsForm.Layout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SettingsForm.Configuration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SettingsForm.Preferences.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SettingsForm.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\ModifyForm.cs">
       <SubType>Form</SubType>
@@ -131,6 +197,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="mint.ico" />
+    <EmbeddedResource Include="mint.png">
+      <LogicalName>Mint.mint.png</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Newtonsoft.Json.dll" />
   </ItemGroup>
   <ItemGroup>

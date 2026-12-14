@@ -1,44 +1,35 @@
-﻿using Microsoft.Win32;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows.Forms;
 
-namespace Mint
-{
-    internal static class Utilities
-    {
+namespace Mint {
+    internal static class Utilities {
+        internal static string FormatDisplayName(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return string.Empty;
+
+            string trimmed = value.Trim();
+            return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(trimmed);
+        }
+
         internal static IEnumerable<Control> GetSelfAndChildrenRecursive(Control parent)
         {
-            List<Control> controls = new List<Control>();
+            if (parent == null)
+                yield break;
 
-            foreach (Control child in parent.Controls)
-            {
-                controls.AddRange(GetSelfAndChildrenRecursive(child));
-            }
+            Stack<Control> pending = new Stack<Control>();
+            pending.Push(parent);
 
-            controls.Add(parent);
-            return controls;
-        }
+            while (pending.Count > 0)
+            {
+                Control current = pending.Pop();
+                yield return current;
 
-        internal static void RegisterAutoStart(bool remove)
-        {
-            try
-            {
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true))
-                {
-                    if (!remove)
-                    {
-                        k.SetValue("Mint", System.Reflection.Assembly.GetEntryAssembly().Location);
-                    }
-                    else
-                    {
-                        k.DeleteValue("Mint", false);
-                    }
-                }
-            }
-            catch
-            {
-                MessageBox.Show("Permissions are needed. Please try running Mint as administrator!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                for (int i = current.Controls.Count - 1; i >= 0; i--)
+                    pending.Push(current.Controls[i]);
             }
         }
+
     }
 }

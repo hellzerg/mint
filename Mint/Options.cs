@@ -1,135 +1,112 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Collections.Generic;
 using System.Drawing;
-using System.IO;
-using System.Linq;
 using System.Windows.Forms;
 
-namespace Mint
-{
-    public class SettingsJson
-    {
-        public Theme Theme { get; set; }
-        public bool AutoStart { get; set; }
-    }
-
-    internal class Options
-    {
-        internal static Color ForegroundColor = Color.FromArgb(153, 102, 204);
-        internal static Color ForegroundAccentColor = Color.FromArgb(134, 89, 179);
-
-        internal static Color BackAccentColor = Color.FromArgb(45, 45, 45);
-        internal static Color BackgroundColor = Color.FromArgb(20, 20, 20);
-
-        internal readonly static string ThemeFlag = "themeable";
-
-        internal static string AppsStructureFile = Application.StartupPath + "\\Apps.json";
-
-        readonly static string _settingsFile = Application.StartupPath + "\\Mint.json";
-
-        internal static SettingsJson CurrentOptions = new SettingsJson();
-
-        internal static void ApplyTheme(Form f)
+namespace Mint {
+    public class SettingsJson {
+        public SettingsJson()
         {
-            switch (CurrentOptions.Theme)
-            {
-                case Theme.Amber:
-                    SetTheme(f, Color.FromArgb(195, 146, 0), Color.FromArgb(171, 128, 0));
-                    break;
-                case Theme.Jade:
-                    SetTheme(f, Color.FromArgb(70, 175, 105), Color.FromArgb(61, 153, 92));
-                    break;
-                case Theme.Ruby:
-                    SetTheme(f, Color.FromArgb(205, 22, 39), Color.FromArgb(155, 17, 30));
-                    break;
-                case Theme.Silver:
-                    SetTheme(f, Color.Gray, Color.DimGray);
-                    break;
-                case Theme.Azurite:
-                    SetTheme(f, Color.FromArgb(0, 127, 255), Color.FromArgb(0, 111, 223));
-                    break;
-                case Theme.Amethyst:
-                    SetTheme(f, Color.FromArgb(153, 102, 204), Color.FromArgb(134, 89, 179));
-                    break;
-            }
+            Theme = Mint.Theme.Amethyst;
+            AppearanceMode = Mint.AppearanceMode.Dark;
+            OpenMenuOnSingleClick = true;
+            RememberWindowBounds = true;
+            CloseToTray = true;
+            ConfirmBeforeRemovingApps = true;
+            CheckForUpdatesAutomatically = true;
+            UpdateNotificationMode = Mint.UpdateNotificationMode.Smart;
+            ShowRecentAppsInTray = true;
+            ShowFavoriteAppsInTray = true;
+            RecentAppsLimit = 10;
+            WindowPlacement = new WindowPlacementSettings();
+            AppsSearchText = string.Empty;
+            AppsGroupFilterPath = null;
+            AppsSelectedPath = null;
         }
 
-        private static void SetTheme(Form f, Color c1, Color c2)
+        public Theme Theme { get; set; }
+        public AppearanceMode AppearanceMode { get; set; }
+        public bool AutoStart { get; set; }
+        public bool StartMinimized { get; set; }
+        public bool OpenMenuOnSingleClick { get; set; } = true;
+        public bool RememberWindowBounds { get; set; }
+        public bool CloseToTray { get; set; }
+        public bool ConfirmBeforeRemovingApps { get; set; }
+        public bool CheckForUpdatesAutomatically { get; set; }
+        public UpdateNotificationMode UpdateNotificationMode { get; set; }
+        public bool ShowRecentAppsInTray { get; set; }
+        public bool ShowFavoriteAppsInTray { get; set; }
+        public int RecentAppsLimit { get; set; }
+        public WindowPlacementSettings WindowPlacement { get; set; }
+        public string AppsSearchText { get; set; }
+        // null = all groups; empty = ungrouped; otherwise the selected group path.
+        public string AppsGroupFilterPath { get; set; }
+        public bool AppsShowUnavailableOnly { get; set; }
+        public bool AppsShowFavoritesOnly { get; set; }
+        public string AppsSelectedPath { get; set; }
+
+        // Keep unknown settings intact when an older build reads and writes this file.
+        [JsonExtensionData]
+        public IDictionary<string, JToken> ExtensionData { get; set; } = new Dictionary<string, JToken>();
+    }
+
+    public sealed class WindowPlacementSettings {
+        public int Left { get; set; }
+        public int Top { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public bool IsMaximized { get; set; }
+
+        [JsonExtensionData]
+        public IDictionary<string, JToken> ExtensionData { get; set; } = new Dictionary<string, JToken>();
+    }
+
+    internal static class Options {
+        internal const string ThemeFlag = "themeable";
+
+        internal static readonly Color BackgroundColor = Color.FromArgb(30, 31, 34);
+        internal static readonly Color SurfaceColor = Color.FromArgb(39, 41, 45);
+        internal static readonly Color InputColor = Color.FromArgb(47, 50, 55);
+        internal static readonly Color BackAccentColor = Color.FromArgb(57, 61, 67);
+        internal static readonly Color BorderColor = Color.FromArgb(59, 63, 70);
+        internal static readonly Color ForegroundAccentColor = Color.FromArgb(215, 220, 228);
+        internal static readonly Color TextColor = Color.FromArgb(243, 244, 246);
+        internal static readonly Color MutedTextColor = Color.FromArgb(177, 183, 192);
+        internal static readonly Color DangerColor = Color.FromArgb(255, 112, 112);
+
+        internal static SettingsJson CurrentOptions = new SettingsJson
         {
-            dynamic c;
-            ForegroundColor = c1;
-            ForegroundAccentColor = c2;
+            Theme = Theme.Amethyst,
+            AutoStart = false,
+            StartMinimized = false,
+            OpenMenuOnSingleClick = true
+        };
 
-            Utilities.GetSelfAndChildrenRecursive(f).ToList().ForEach(x => 
-            {
-                c = x;
+        internal static void ApplyTheme(Form form)
+        {
+            Fluent.Apply(form);
+        }
 
-                if (x is Button)
-                {
-                    c.BackColor = c1;
-                    c.FlatAppearance.BorderColor = c1;
-                    c.FlatAppearance.MouseDownBackColor = c2;
-                    c.FlatAppearance.MouseOverBackColor = c2;
-                    c.FlatAppearance.BorderSize = 0;
-                }
-                if (x is Label || x is CheckBox || x is RadioButton)
-                {
-                    if ((string)c.Tag == ThemeFlag)
-                    {
-                        c.ForeColor = c1;
-                    }
-                }
-                if (x is LinkLabel)
-                {
-                    if ((string)c.Tag == ThemeFlag)
-                    {
-                        c.LinkColor = c1;
-                        c.VisitedLinkColor = c1;
-                        c.ActiveLinkColor = c2;
-                    }
-                }
-                c.Invalidate();
-            });
+        internal static void LoadSettings(out string warning)
+        {
+            CurrentOptions = AppDataStore.LoadSettings(out warning);
+            if (CurrentOptions == null)
+                CurrentOptions = new SettingsJson();
+            if (!System.Enum.IsDefined(typeof(AppearanceMode), CurrentOptions.AppearanceMode))
+                CurrentOptions.AppearanceMode = AppearanceMode.Dark;
+            if (!System.Enum.IsDefined(typeof(UpdateNotificationMode), CurrentOptions.UpdateNotificationMode))
+                CurrentOptions.UpdateNotificationMode = UpdateNotificationMode.Smart;
+            if (CurrentOptions.RecentAppsLimit != 5 && CurrentOptions.RecentAppsLimit != 10 &&
+                CurrentOptions.RecentAppsLimit != 15)
+                CurrentOptions.RecentAppsLimit = 10;
+            if (CurrentOptions.WindowPlacement == null)
+                CurrentOptions.WindowPlacement = new WindowPlacementSettings();
         }
 
         internal static void SaveSettings()
         {
-            if (File.Exists(_settingsFile))
-            {
-                File.Delete(_settingsFile);
-
-                using (FileStream fs = File.Open(_settingsFile, FileMode.OpenOrCreate))
-                using (StreamWriter sw = new StreamWriter(fs))
-                using (JsonWriter jw = new JsonTextWriter(sw))
-                {
-                    jw.Formatting = Formatting.Indented;
-
-                    JsonSerializer serializer = new JsonSerializer();
-                    serializer.Serialize(jw, CurrentOptions);
-                }
-            }
-        }
-
-        internal static void LoadSettings()
-        {
-            if (!File.Exists(_settingsFile))
-            {
-                CurrentOptions.Theme = Theme.Amethyst;
-                CurrentOptions.AutoStart = false;
-
-                using (FileStream fs = File.Open(_settingsFile, FileMode.CreateNew))
-                using (StreamWriter sw = new StreamWriter(fs))
-                using (JsonWriter jw = new JsonTextWriter(sw))
-                {
-                    jw.Formatting = Formatting.Indented;
-
-                    JsonSerializer serializer = new JsonSerializer();
-                    serializer.Serialize(jw, CurrentOptions);
-                }
-            }
-            else
-            {
-                CurrentOptions = JsonConvert.DeserializeObject<SettingsJson>(File.ReadAllText(_settingsFile));
-            }
+            AppDataStore.SaveSettings(CurrentOptions);
         }
     }
 }
