@@ -12,10 +12,44 @@ namespace Mint
     public partial class MainForm
     {
         private const int WmSettingChange = 0x001A;
+        private const int WmSysCommand = 0x0112;
+        private const int ScRestore = 0xF120;
+        private const int SwRestore = 9;
+        private const int SwShowMaximized = 3;
+        private static readonly object WindowActivationLogSync = new object();
+
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int command);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool FlashWindow(IntPtr hWnd, bool invert);
 
         protected override void WndProc(ref Message message)
         {
+            bool taskbarRestoreRequested = message.Msg == WmSysCommand &&
+                (message.WParam.ToInt64() & 0xFFF0L) == ScRestore;
+
             base.WndProc(ref message);
+
+            if (taskbarRestoreRequested && !IsDisposed && !Disposing)
+            {
+                LogWindowActivation("taskbar", "SC_RESTORE received");
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        if (!IsDisposed && !Disposing)
+                            RestoreAndActivateMainWindow("taskbar");
+                    });
+                }
+                catch (InvalidOperationException) { }
+            }
 
             if (message.Msg != WmSettingChange ||
                 Options.CurrentOptions.AppearanceMode != AppearanceMode.System ||
@@ -64,16 +98,163 @@ namespace Mint
 
         private void ShowMainWindow()
         {
-            ShowInTaskbar = true;
-            if (WindowState == FormWindowState.Minimized)
-                WindowState = _restoreWindowMaximized ? FormWindowState.Maximized : FormWindowState.Normal;
-            if (!Visible)
-                Show();
-
-            BringToFront();
-            Activate();
-            Focus();
+            RestoreAndActivateMainWindow("tray");
         }
+
+        private void RestoreAndActivateMainWindow(string source)
+        {
+            if (IsDisposed || Disposing)
+                return;
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate { RestoreAndActivateMainWindow(source); });
+                }
+                catch (InvalidOperationException) { }
+                return;
+            }
+
+            bool restoreMaximized = _restoreWindowMaximized;
+            LogWindowActivation(source, "restore requested");
+
+            try
+            {
+                // A visible modal child is the real activation target while its owner is
+                // disabled. Bring that dialog forward instead of silently activating a
+                // disabled MainForm behind it.
+                if (!Enabled)
+                {
+                    Form modalForm = Application.OpenForms.Cast<Form>().FirstOrDefault(delegate(Form form)
+                    {
+                        return !ReferenceEquals(form, this) && form.Modal && form.Visible;
+                    });
+
+                    if (modalForm != null)
+                    {
+                        modalForm.BringToFront();
+                        modalForm.Activate();
+                        SetForegroundWindow(modalForm.Handle);
+                        LogWindowActivation(source, "main form disabled; activated modal " + modalForm.GetType().Name);
+                        return;
+                    }
+
+                    // If no visible modal form owns the disabled state, recover it rather
+                    // than leaving the launcher permanently inaccessible.
+                    Enabled = true;
+                    LogWindowActivation(source, "re-enabled main form; no visible modal dialog");
+                }
+                // Show the hidden form before changing WindowState. Changing WindowState
+                // while hidden can leave a hidden/minimized native window on some WinForms
+                // taskbar/NotifyIcon restore paths.
+                if (!ShowInTaskbar)
+                    ShowInTaskbar = true;
+
+                if (!Visible)
+                    Show();
+
+                IntPtr windowHandle = Handle;
+                if (WindowState == FormWindowState.Minimized || IsIconic(windowHandle))
+                    ShowWindow(windowHandle, SwRestore);
+
+                WindowState = restoreMaximized
+                    ? FormWindowState.Maximized
+                    : FormWindowState.Normal;
+                ShowWindow(windowHandle, restoreMaximized ? SwShowMaximized : SwRestore);
+
+                BringToFront();
+                Activate();
+                bool foreground = SetForegroundWindow(windowHandle);
+                if (!foreground)
+                    FlashWindow(windowHandle, true);
+
+                LogWindowActivation(source, "restore applied; foreground=" + foreground);
+
+                // NotifyIcon and taskbar activation can be delivered while Windows is
+                // still completing the previous hide/minimize transition. Verify the
+                // native state once the current message has finished processing.
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        if (IsDisposed || Disposing)
+                            return;
+
+                        try
+                        {
+                            if (!ShowInTaskbar)
+                                ShowInTaskbar = true;
+                            if (!Visible)
+                                Show();
+
+                            IntPtr currentHandle = Handle;
+                            if (WindowState == FormWindowState.Minimized || IsIconic(currentHandle))
+                                ShowWindow(currentHandle, SwRestore);
+
+                            WindowState = restoreMaximized
+                                ? FormWindowState.Maximized
+                                : FormWindowState.Normal;
+                            ShowWindow(currentHandle, restoreMaximized ? SwShowMaximized : SwRestore);
+                            BringToFront();
+                            Activate();
+                            bool retryForeground = SetForegroundWindow(currentHandle);
+                            if (!retryForeground)
+                                FlashWindow(currentHandle, true);
+
+                            LogWindowActivation(source, "deferred verification; foreground=" + retryForeground);
+                        }
+                        catch (Exception ex)
+                        {
+                            LogWindowActivation(source, "deferred restore failed: " + ex);
+                        }
+                    });
+                }
+                catch (InvalidOperationException) { }
+            }
+            catch (Exception ex)
+            {
+                LogWindowActivation(source, "restore failed: " + ex);
+            }
+        }
+
+        private void LogWindowActivation(string source, string action)
+        {
+            try
+            {
+                IntPtr windowHandle = IsHandleCreated ? Handle : IntPtr.Zero;
+                bool nativeVisible = windowHandle != IntPtr.Zero && IsWindowVisible(windowHandle);
+                bool nativeMinimized = windowHandle != IntPtr.Zero && IsIconic(windowHandle);
+                Form activeForm = Form.ActiveForm;
+                string openForms = string.Join(";", Application.OpenForms.Cast<Form>().Select(delegate(Form form)
+                {
+                    return form.GetType().Name + "(visible=" + form.Visible + ",enabled=" +
+                        form.Enabled + ",modal=" + form.Modal + ")";
+                }));
+                string line = string.Format(
+                    "{0:O}	{1}	{2}	hwnd=0x{3:X}	visible={4}	nativeVisible={5}	state={6}	nativeMinimized={7}	enabled={8}	showInTaskbar={9}	active={10}	openForms={11}",
+                    DateTime.UtcNow, source, action, windowHandle.ToInt64(), Visible, nativeVisible,
+                    WindowState, nativeMinimized, Enabled, ShowInTaskbar,
+                    activeForm == null ? "(none)" : activeForm.GetType().Name,
+                    openForms);
+
+                string logDirectory = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "Mint", "Logs");
+                lock (WindowActivationLogSync)
+                {
+                    Directory.CreateDirectory(logDirectory);
+                    File.AppendAllText(Path.Combine(logDirectory, "WindowActivation.log"), line + Environment.NewLine);
+                }
+            }
+            catch
+            {
+                // Diagnostics must never interfere with window activation.
+            }
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindowVisible(IntPtr hWnd);
 
         private void ExitApplication()
         {
@@ -100,7 +281,7 @@ namespace Mint
 
         private void launcherIcon_BalloonTipClicked(object sender, EventArgs e)
         {
-            ShowMainWindow();
+            RestoreAndActivateMainWindow("update balloon");
             if (!string.IsNullOrWhiteSpace(_availableUpdateVersion))
                 CheckForUpdateAsync(false);
         }
@@ -210,7 +391,12 @@ namespace Mint
             {
                 CancelPendingUpdate();
                 e.Cancel = true;
+                if (WindowState != FormWindowState.Minimized)
+                    _restoreWindowMaximized = WindowState == FormWindowState.Maximized;
+                WindowState = FormWindowState.Minimized;
                 Hide();
+                ShowInTaskbar = false;
+                LogWindowActivation("close-to-tray", "main window hidden");
                 return;
             }
 
@@ -221,8 +407,14 @@ namespace Mint
 
         private void launcherIcon_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left)
-                ShowMainWindow();
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            LogWindowActivation("tray icon", "mouse double-click");
+            if (launcherMenu != null && launcherMenu.Visible)
+                launcherMenu.Close(ToolStripDropDownCloseReason.CloseCalled);
+
+            RestoreAndActivateMainWindow("tray double-click");
         }
 
         private void launcherIcon_MouseClick(object sender, MouseEventArgs e)
@@ -230,10 +422,14 @@ namespace Mint
             if (e.Button != MouseButtons.Left)
                 return;
 
+            LogWindowActivation("tray icon", "mouse click; clicks=" + e.Clicks);
+            if (e.Clicks > 1)
+                return;
+
             if (Options.CurrentOptions.OpenMenuOnSingleClick && launcherMenu != null)
                 launcherMenu.Show(Cursor.Position);
             else
-                ShowMainWindow();
+                RestoreAndActivateMainWindow("tray click");
         }
 
         private void InitializeBulkActionsMenu()

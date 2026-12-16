@@ -33,7 +33,7 @@ namespace Mint
                 ToolStripMenuItem openItem = new ToolStripMenuItem("Open Mint");
                 Fluent.SetMenuGlyph(openItem, Fluent.Glyphs.Home, 20);
                 openItem.ImageScaling = ToolStripItemImageScaling.SizeToFit;
-                openItem.Click += delegate { ShowMainWindow(); };
+                openItem.Click += delegate { RestoreAndActivateMainWindow("tray Open Mint menu"); };
                 launcherMenu.Items.Add(openItem);
                 launcherMenu.Items.Add(new ToolStripSeparator());
 
