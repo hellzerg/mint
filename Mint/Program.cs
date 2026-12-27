@@ -11,7 +11,7 @@ namespace Mint
 {
     internal static class Program
     {
-        internal static readonly Version CurrentVersion = new Version(2, 1);
+        internal static readonly Version CurrentVersion = new Version(2, 2);
         private const string JsonAssembly = "Mint.Newtonsoft.Json.dll";
         private const string MutexName = "DEADMOON-0EFC7B9A-D7FC-437F-B4B3-0118C643FE19-MINT";
 

@@ -1,3 +1,6 @@
+## [2.2] - 2026-12-27
+- Hotfix: Issue in opening"Open Mint" (#18)
+
 ## [2.1] - 2026-12-14
 - Hotfix: Crash on startup because embedded DLLs cannot be properly loaded
 
